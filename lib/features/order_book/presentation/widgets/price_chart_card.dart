@@ -52,32 +52,36 @@ class _PriceChartCardState extends State<PriceChartCard> {
         children: [
           Row(
             children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Price Action',
-                    style: AppTypography.textTheme.titleMedium,
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    activePoint == null
-                        ? 'Touch chart to inspect levels'
-                        : '${Formatters.currency(activePoint.price)} · ${_formatTimestamp(activePoint.timestamp)}',
-                    style: AppTypography.monoCaption(
-                      color: _touchedPoint != null
-                          ? AppColors.accent
-                          : AppColors.textSecondary,
-                    ),
-                  ),
-                ],
+              Expanded(
+                child: Text(
+                  'Price Action',
+                  style: AppTypography.textTheme.titleMedium,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
-              const Spacer(),
-              TimeframePills(
-                selected: widget.timeframe,
-                onSelected: widget.onTimeframeSelected,
+              const SizedBox(width: 8),
+              Flexible(
+                flex: 0,
+                child: TimeframePills(
+                  selected: widget.timeframe,
+                  onSelected: widget.onTimeframeSelected,
+                ),
               ),
             ],
+          ),
+          const SizedBox(height: 4),
+          Text(
+            activePoint == null
+                ? 'Touch chart to inspect levels'
+                : '${Formatters.currency(activePoint.price)} · ${_formatTimestamp(activePoint.timestamp)}',
+            style: AppTypography.monoCaption(
+              color: _touchedPoint != null
+                  ? AppColors.accent
+                  : AppColors.textSecondary,
+            ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
           ),
           const SizedBox(height: 14),
           SizedBox(

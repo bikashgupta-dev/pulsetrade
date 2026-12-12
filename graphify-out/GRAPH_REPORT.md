@@ -1,49 +1,49 @@
 # Graph Report - pulsetrade  (2026-12-12)
 
 ## Corpus Check
-- 86 files · ~17,714 words
+- 95 files · ~22,289 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 54 file(s) not represented in the graph (top: .xcconfig 8, (none) 7, .xml 7)
-- WARNING: 54 of 182 files seen (30%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
+- WARNING: 54 of 191 files seen (28%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
 
 ## Summary
-- 801 nodes · 1262 edges · 62 communities (53 shown, 9 thin omitted)
+- 967 nodes · 1523 edges · 67 communities (58 shown, 9 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 16 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c11066db`
+- Built from commit: `36761628`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- order_book_bloc.dart
+- binance_ws_client.dart
 - Apple Runner Delegates
 - Windows Runner Core
 - Linux GTK Runner
-- quick_alert_sheet.dart
-- Result
+- WatchlistBloc
+- result.dart
 - simulated_market_data_source.dart
 - Pubspec Dependencies
 - Terminal Color Tokens
 - Market Pair Entities
-- service_locator.dart
+- watchlist_bloc.dart
 - OrderBook Data & Repo
 - Terminal UI Widgets
-- trade_page.dart
-- watchlist_local_data_source.dart
 - markets_page.dart
+- app_router.dart
+- binance_market_data_source.dart
 - market_list_tile.dart
 - OrderBook Entities
 - Price Alert Model
 - widget_test.dart
-- app_failure.dart
+- binance_data_layer_test.dart
 - Win32 Window Lifecycle
 - Win32 DPI & Display
 - package:flutter/material.dart
 - order_book_panel.dart
-- MarketsBloc
-- Markets State Model
+- markets_bloc.dart
+- watchlist_local_data_source.dart
 - OrderBook State Model
 - Watchlist Repository Impl
 - markets_empty_state.dart
@@ -56,7 +56,7 @@
 - price_chart_card.dart
 - Numeric & Price Formatters
 - market_filter_bar.dart
-- markets_bloc.dart
+- quick_alert_sheet.dart
 - Win32 Class Registrar
 - Markets Repository Impl
 - package:pulsetrade/features/markets/domain/entities/market_pair.dart
@@ -65,129 +65,134 @@
 - Win32 Point Helpers
 - Win32 Size Helpers
 - Android MainActivity
-- State
-- main.dart
+- service_locator.dart
+- trade_page.dart
 - watchlist_empty_state.dart
 - pair_header_card.dart
-- OrderBookBloc
+- simulated_order_book_data_source.dart
 - watchlist_state.dart
 - pulsetrade
 - LaunchImage.imageset/README.md
 - Equatable
 - markets_usecases.dart
+- app_typography.dart
+- package:pulsetrade/core/error/app_failure.dart
+- binance_symbol_mapper.dart
+- json_parsers.dart
+- markets_data_source.dart
 
 ## God Nodes (most connected - your core abstractions)
 1. `Win32Window` - 27 edges
 2. `WatchlistBloc` - 25 edges
 3. `MarketsBloc` - 19 edges
-4. `OrderBookBloc` - 14 edges
-5. `FlutterWindow` - 12 edges
-6. `dependencies` - 11 edges
+4. `OrderBookBloc` - 16 edges
+5. `dependencies` - 13 edges
+6. `FlutterWindow` - 12 edges
 7. `MarketPair` - 9 edges
 8. `WindowClassRegistrar` - 8 edges
-9. `_TradePageState` - 8 edges
+9. `OrderBookSnapshot` - 8 edges
 10. `AppFailure` - 8 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `_resetFilters` --references--> `MarketsBloc`  [EXTRACTED]
-  lib/features/markets/presentation/pages/markets_page.dart → lib/features/markets/presentation/bloc/markets_bloc.dart
+- `main` --calls--> `OrderBookPairSelected`  [EXTRACTED]
+  test/binance_data_layer_test.dart → lib/features/order_book/presentation/bloc/order_book_event.dart
 - `wWinMain()` --calls--> `CreateAndAttachConsole()`  [INFERRED]
   windows/runner/main.cpp → windows/runner/utils.cpp
-- `_MarketsPageState` --references--> `WatchlistBloc`  [EXTRACTED]
-  lib/features/markets/presentation/pages/markets_page.dart → lib/features/watchlist/presentation/bloc/watchlist_bloc.dart
-- `initState` --references--> `WatchlistBloc`  [EXTRACTED]
-  lib/features/markets/presentation/pages/markets_page.dart → lib/features/watchlist/presentation/bloc/watchlist_bloc.dart
-- `build` --references--> `MarketsBloc`  [EXTRACTED]
-  lib/features/markets/presentation/pages/markets_page.dart → lib/features/markets/presentation/bloc/markets_bloc.dart
+- `MockWatchPriceSeriesUseCase` --implements--> `WatchPriceSeriesUseCase`  [EXTRACTED]
+  test/binance_data_layer_test.dart → lib/features/markets/domain/usecases/markets_usecases.dart
+- `MockWatchOrderBookUseCase` --implements--> `WatchOrderBookUseCase`  [EXTRACTED]
+  test/binance_data_layer_test.dart → lib/features/order_book/domain/usecases/watch_order_book_usecase.dart
+- `WatchlistPage` --references--> `MarketsBloc`  [EXTRACTED]
+  lib/features/watchlist/presentation/pages/watchlist_page.dart → lib/features/markets/presentation/bloc/markets_bloc.dart
 
 ## Import Cycles
 - None detected.
 
-## Communities (62 total, 9 thin omitted)
+## Communities (67 total, 9 thin omitted)
 
-### Community 0 - "order_book_bloc.dart"
-Cohesion: 0.18
-Nodes (5): _getPriceSeries, _onPairSelected, _onTimeframeSelected, _syncSeriesTip, _watchOrderBook
+### Community 0 - "binance_ws_client.dart"
+Cohesion: 0.05
+Nodes (35): BinanceWsMessage, _channel, _channelFactory, _channelSubscription, _closeChannel, _connect, _connectInFlight, connectionState (+27 more)
 
 ### Community 1 - "Apple Runner Delegates"
 Cohesion: 0.07
 Nodes (11): Cocoa, Flutter, FlutterMacOS, AppDelegate, SceneDelegate, RunnerTests, AppDelegate, MainFlutterWindow (+3 more)
 
 ### Community 2 - "Windows Runner Core"
-Cohesion: 0.13
+Cohesion: 0.11
 Nodes (4): wWinMain(), CreateAndAttachConsole(), GetCommandLineArguments(), Utf8FromUtf16()
 
 ### Community 3 - "Linux GTK Runner"
 Cohesion: 0.09
 Nodes (14): fl_register_plugins(), main(), first_frame_cb(), my_application_activate(), my_application_class_init(), my_application_dispose(), my_application_init(), my_application_local_command_line() (+6 more)
 
-### Community 4 - "quick_alert_sheet.dart"
-Cohesion: 0.06
-Nodes (42): build, AlertCondition, _createAlert, _deleteAlert, _getAlerts, _getSavedPairs, _onAlertCreated, _onAlertDeleted (+34 more)
+### Community 4 - "WatchlistBloc"
+Cohesion: 0.17
+Nodes (19): build, build, WatchlistBloc, condition, id, pairSymbol, props, symbol (+11 more)
 
-### Community 5 - "Result"
-Cohesion: 0.47
-Nodes (6): FailureResult, Result, Success, MarketsRepositoryImpl, MarketsRepository, OrderBookRepositoryImpl
+### Community 5 - "result.dart"
+Cohesion: 0.14
+Nodes (14): failure, failureOrNull, FailureResult, isFailure, isSuccess, props, Result, Success (+6 more)
 
 ### Community 6 - "simulated_market_data_source.dart"
-Cohesion: 0.06
-Nodes (25): AppTypography, monoCaption, monoPriceLarge, monoPriceMedium, monoPriceSmall, tabularFigures, _activeListeners, _controller (+17 more)
+Cohesion: 0.10
+Nodes (17): _activeListeners, _controller, currentMarkets, dispose, _ensureTickerRunning, fetchMarkets, fetchPriceSeries, findPair (+9 more)
 
 ### Community 7 - "Pubspec Dependencies"
-Cohesion: 0.08
-Nodes (24): dependencies, bloc_concurrency, cupertino_icons, equatable, fl_chart, flutter, flutter_bloc, get_it (+16 more)
+Cohesion: 0.07
+Nodes (28): dependencies, bloc_concurrency, cupertino_icons, dio, equatable, fl_chart, flutter, flutter_bloc (+20 more)
 
 ### Community 8 - "Terminal Color Tokens"
 Cohesion: 0.09
 Nodes (20): accent, accentSoft, AppColors, background, bearish, bearishDepth, bearishSoft, border (+12 more)
 
 ### Community 9 - "Market Pair Entities"
-Cohesion: 0.06
-Nodes (25): failure, failureOrNull, isFailure, isSuccess, props, value, valueOrNull, baseAsset (+17 more)
+Cohesion: 0.08
+Nodes (22): baseAsset, change24hPercent, compactSymbol, copyWith, displayPair, high, high24h, index (+14 more)
 
-### Community 10 - "service_locator.dart"
-Cohesion: 0.14
-Nodes (11): init, ServiceLocator, sl, call, CreateAlertUseCase, DeleteAlertUseCase, GetAlertsUseCase, GetSavedPairsUseCase (+3 more)
+### Community 10 - "watchlist_bloc.dart"
+Cohesion: 0.11
+Nodes (19): call, CreateAlertUseCase, DeleteAlertUseCase, GetAlertsUseCase, GetSavedPairsUseCase, _repository, ToggleAlertUseCase, ToggleSavedPairUseCase (+11 more)
 
 ### Community 11 - "OrderBook Data & Repo"
-Cohesion: 0.15
-Nodes (8): SimulatedOrderBookDataSource, _dataSource, watchOrderBook, OrderBookRepository, watchOrderBook, call, _repository, WatchOrderBookUseCase
+Cohesion: 0.14
+Nodes (11): BinanceOrderBookDataSource, OrderBookDataSource, watchOrderBook, _dataSource, OrderBookRepositoryImpl, watchOrderBook, OrderBookSnapshot, OrderBookRepository (+3 more)
 
 ### Community 12 - "Terminal UI Widgets"
 Cohesion: 0.14
 Nodes (11): borderColor, borderRadius, build, changePercent, child, color, compact, onSelected (+3 more)
 
-### Community 13 - "trade_page.dart"
-Cohesion: 0.14
-Nodes (3): createState, pairSymbol, _resolveActivePair
+### Community 13 - "markets_page.dart"
+Cohesion: 0.10
+Nodes (7): AppShell, build, navigationShell, createState, dispose, _MarketColumnHeaders, _searchController
 
-### Community 14 - "watchlist_local_data_source.dart"
+### Community 14 - "app_router.dart"
+Cohesion: 0.15
+Nodes (6): AppRouter, createRouter, marketsPath, router, tradePath, watchlistPath
+
+### Community 15 - "binance_market_data_source.dart"
 Cohesion: 0.07
-Nodes (18): AppRouter, createRouter, marketsPath, router, tradePath, watchlistPath, _alertsBox, alertsBoxName (+10 more)
-
-### Community 15 - "markets_page.dart"
-Cohesion: 0.20
-Nodes (5): build, createState, dispose, _resetFilters, _searchController
+Nodes (26): BinanceWsClient, _apiClient, _applyTickerUpdate, _decodeKlines, _decodeTickerList, fetchMarkets, fetchPriceSeries, _nextSparkline (+18 more)
 
 ### Community 16 - "market_list_tile.dart"
 Cohesion: 0.14
 Nodes (11): build, color, isWatchlisted, MarketListTile, onTap, onToggleWatchlist, paint, pair (+3 more)
 
 ### Community 17 - "OrderBook Entities"
-Cohesion: 0.15
+Cohesion: 0.14
 Nodes (12): asks, bids, depthRatio, markPrice, price, props, size, spread (+4 more)
 
 ### Community 18 - "Price Alert Model"
 Cohesion: 0.14
-Nodes (12): condition, copyWith, createdAt, fromJson, fromName, id, isActive, label (+4 more)
+Nodes (13): AlertCondition, condition, copyWith, createdAt, fromJson, fromName, id, isActive (+5 more)
 
 ### Community 19 - "widget_test.dart"
-Cohesion: 0.17
+Cohesion: 0.15
 Nodes (4): alertsBox, main, tempDir, watchlistBox
 
-### Community 20 - "app_failure.dart"
-Cohesion: 0.24
-Nodes (10): AppFailure, CacheFailure, cause, code, message, NetworkFailure, NotFoundFailure, props (+2 more)
+### Community 20 - "binance_data_layer_test.dart"
+Cohesion: 0.05
+Nodes (35): AppFailure, CacheFailure, cause, code, message, NetworkFailure, NotFoundFailure, props (+27 more)
 
 ### Community 21 - "Win32 Window Lifecycle"
 Cohesion: 0.17
@@ -198,32 +203,32 @@ Cohesion: 0.21
 Nodes (4): Win32Window::Show(), EnableNonClientDpiScaling, Scale(), Win32Window::Win32Window()
 
 ### Community 23 - "package:flutter/material.dart"
-Cohesion: 0.16
-Nodes (8): AppShell, build, navigationShell, AppTheme, build, isConnected, MarketsHeader, statusLabel
+Cohesion: 0.25
+Nodes (5): AppTheme, build, isConnected, MarketsHeader, statusLabel
 
 ### Community 24 - "order_book_panel.dart"
 Cohesion: 0.09
-Nodes (22): PriceChangeBadge, TerminalCard, TimeframePills, _MarketColumnHeaders, alignBarRight, build, createState, _DepthRow (+14 more)
+Nodes (22): PriceChangeBadge, TerminalCard, TimeframePills, MarketFilterBar, alignBarRight, build, createState, _DepthRow (+14 more)
 
-### Community 25 - "MarketsBloc"
-Cohesion: 0.25
-Nodes (14): MarketsBloc, filter, MarketsEvent, MarketsFilterChanged, MarketsSearchChanged, MarketsStarted, MarketsTimeframeChanged, MarketsWatchlistSynced (+6 more)
+### Community 25 - "markets_bloc.dart"
+Cohesion: 0.07
+Nodes (36): MarketTimeframe, _applyFilters, MarketsBloc, _normalizeSymbol, _onFilterChanged, _onSearchChanged, _onStarted, _onTimeframeChanged (+28 more)
 
-### Community 26 - "Markets State Model"
+### Community 26 - "watchlist_local_data_source.dart"
 Cohesion: 0.15
-Nodes (11): allMarkets, copyWith, errorMessage, filter, filteredMarkets, MarketsStatus, props, searchQuery (+3 more)
+Nodes (12): _alertsBox, alertsBoxName, createAlert, _defaultPairs, deleteAlert, getAlerts, getSavedPairSymbols, _pairsKey (+4 more)
 
 ### Community 27 - "OrderBook State Model"
-Cohesion: 0.13
-Nodes (13): MarketTimeframe, props, symbol, timeframe, copyWith, errorMessage, OrderBookStatus, priceSeries (+5 more)
+Cohesion: 0.18
+Nodes (10): copyWith, errorMessage, OrderBookState, OrderBookStatus, priceSeries, props, selectedSymbol, snapshot (+2 more)
 
 ### Community 28 - "Watchlist Repository Impl"
 Cohesion: 0.18
 Nodes (8): WatchlistLocalDataSource, createAlert, deleteAlert, getAlerts, getSavedPairSymbols, _localDataSource, toggleAlert, toggleSavedPair
 
 ### Community 29 - "markets_empty_state.dart"
-Cohesion: 0.25
-Nodes (6): MarketFilter, build, filter, MarketsEmptyState, onReset, searchQuery
+Cohesion: 0.14
+Nodes (11): MarketFilter, build, filter, MarketsEmptyState, onReset, searchQuery, build, onRemove (+3 more)
 
 ### Community 30 - "Web App Manifest"
 Cohesion: 0.18
@@ -242,8 +247,8 @@ Cohesion: 0.25
 Nodes (3): RegisterPlugins(), FlutterWindow::OnCreate(), Win32Window::OnCreate()
 
 ### Community 36 - "price_chart_card.dart"
-Cohesion: 0.15
-Nodes (10): build, _buildChart, createState, didUpdateWidget, _formatTimestamp, onTimeframeSelected, pair, series (+2 more)
+Cohesion: 0.10
+Nodes (17): MarketsPage, TradePage, OrderBookPanel, _OrderBookPanelState, build, _buildChart, createState, didUpdateWidget (+9 more)
 
 ### Community 37 - "Numeric & Price Formatters"
 Cohesion: 0.22
@@ -251,11 +256,11 @@ Nodes (8): _adaptivePriceDecimals, compactNumber, currency, Formatters, _formatW
 
 ### Community 38 - "market_filter_bar.dart"
 Cohesion: 0.17
-Nodes (10): build, MarketFilterBar, onClearSearch, onFilterSelected, onSearchChanged, onTimeframeSelected, searchController, searchQuery (+2 more)
+Nodes (9): build, onClearSearch, onFilterSelected, onSearchChanged, onTimeframeSelected, searchController, searchQuery, selectedFilter (+1 more)
 
-### Community 39 - "markets_bloc.dart"
-Cohesion: 0.20
-Nodes (8): _applyFilters, _normalizeSymbol, _onFilterChanged, _onSearchChanged, _onStarted, _onTimeframeChanged, _onWatchlistSynced, _watchMarkets
+### Community 39 - "quick_alert_sheet.dart"
+Cohesion: 0.15
+Nodes (12): _applyPreset, build, _condition, createState, dispose, initState, label, onTap (+4 more)
 
 ### Community 40 - "Win32 Class Registrar"
 Cohesion: 0.25
@@ -263,15 +268,15 @@ Nodes (3): WindowClassRegistrar, class_registered_, instance_
 
 ### Community 41 - "Markets Repository Impl"
 Cohesion: 0.29
-Nodes (5): SimulatedMarketDataSource, _dataSource, getMarkets, getPriceSeries, watchMarkets
+Nodes (5): _dataSource, getMarkets, getPriceSeries, watchMarkets, watchPriceSeries
 
 ### Community 42 - "package:pulsetrade/features/markets/domain/entities/market_pair.dart"
-Cohesion: 0.13
-Nodes (13): MarketPair, showPairSelectorSheet, alert, build, livePair, onDelete, onToggle, PriceAlertTile (+5 more)
+Cohesion: 0.18
+Nodes (8): showPairSelectorSheet, PriceAlert, alert, build, livePair, onDelete, onToggle, PriceAlertTile
 
 ### Community 43 - "Markets Repo Contract"
-Cohesion: 0.40
-Nodes (3): getMarkets, getPriceSeries, watchMarkets
+Cohesion: 0.29
+Nodes (6): MarketsRepositoryImpl, getMarkets, getPriceSeries, MarketsRepository, watchMarkets, watchPriceSeries
 
 ### Community 44 - "Dart Analyzer Config"
 Cohesion: 0.50
@@ -285,13 +290,13 @@ Nodes (3): Point, x, y
 Cohesion: 0.50
 Nodes (3): Size, height, width
 
-### Community 48 - "State"
-Cohesion: 0.25
-Nodes (7): MarketsPage, TradePage, OrderBookPanel, _OrderBookPanelState, PriceChartCard, _PriceChartCardState, QuickAlertSheet
+### Community 48 - "service_locator.dart"
+Cohesion: 0.17
+Nodes (3): init, ServiceLocator, sl
 
-### Community 53 - "main.dart"
-Cohesion: 0.18
-Nodes (6): build, init, initFlutter, main, PulseTradeApp, router
+### Community 53 - "trade_page.dart"
+Cohesion: 0.07
+Nodes (28): _onDepthRequested, _onPairSelected, _onSeriesRequested, _onTimeframeSelected, OrderBookBloc, _watchOrderBook, _watchPriceSeries, OrderBookDepthRequested (+20 more)
 
 ### Community 54 - "watchlist_empty_state.dart"
 Cohesion: 0.22
@@ -301,41 +306,61 @@ Nodes (7): actionLabel, build, icon, message, onAction, title, WatchlistEmptySta
 Cohesion: 0.22
 Nodes (8): build, isWatchlisted, onSetAlert, onSwitchPair, onToggleWatchlist, pair, PairHeaderCard, symbol
 
-### Community 56 - "OrderBookBloc"
-Cohesion: 0.43
-Nodes (7): OrderBookBloc, OrderBookEvent, OrderBookPairSelected, OrderBookTimeframeSelected, didUpdateWidget, initState, _TradePageState
+### Community 56 - "simulated_order_book_data_source.dart"
+Cohesion: 0.20
+Nodes (6): _buildCumulativeLevels, _buildSnapshot, _marketDataSource, _random, _tickSize, watchOrderBook
 
 ### Community 57 - "watchlist_state.dart"
-Cohesion: 0.17
+Cohesion: 0.18
 Nodes (8): alerts, copyWith, errorMessage, isSaved, props, savedPairSymbols, status, WatchlistStatus
 
 ### Community 60 - "Equatable"
-Cohesion: 0.25
-Nodes (7): PricePoint, MarketsState, OrderBookLevel, OrderBookSnapshot, OrderBookState, PriceAlert, WatchlistState
+Cohesion: 0.40
+Nodes (4): MarketPair, PricePoint, OrderBookLevel, WatchlistState
 
 ### Community 61 - "markets_usecases.dart"
 Cohesion: 0.29
 Nodes (5): call, GetMarketsUseCase, GetPriceSeriesUseCase, _repository, WatchMarketsUseCase
 
+### Community 62 - "app_typography.dart"
+Cohesion: 0.25
+Nodes (6): AppTypography, monoCaption, monoPriceLarge, monoPriceMedium, monoPriceSmall, tabularFigures
+
+### Community 63 - "package:pulsetrade/core/error/app_failure.dart"
+Cohesion: 0.29
+Nodes (4): BinanceApiClient, defaultBaseUrl, _dio, _mapDioException
+
+### Community 64 - "binance_symbol_mapper.dart"
+Cohesion: 0.29
+Nodes (5): BinanceSymbolMapper, defaultExchangeSymbols, splitSymbol, toCanonicalSymbol, toExchangeSymbol
+
+### Community 65 - "json_parsers.dart"
+Cohesion: 0.40
+Nodes (4): JsonParsers, parseDouble, parseInt, tryParseDouble
+
+### Community 66 - "markets_data_source.dart"
+Cohesion: 0.40
+Nodes (4): fetchMarkets, fetchPriceSeries, watchMarkets, watchPriceSeries
+
 ## Knowledge Gaps
-- **348 isolated node(s):** `_searchController`, `createState`, `dispose`, `pair`, `isWatchlisted` (+343 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 485 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **453 isolated node(s):** `statusLabel`, `isConnected`, `build`, `OrderBookLayout`, `label` (+448 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 606 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **9 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Win32Window` connect `Win32 Window Lifecycle` to `Windows Runner Core`, `Windows Plugin Registry`, `Win32 Handle Helpers`, `Win32 Point Helpers`, `Win32 Size Helpers`, `Win32 DPI & Display`, `Windows View Controller`?**
-  _High betweenness centrality (0.071) - this node is a cross-community bridge._
-- **What connects `_searchController`, `createState`, `dispose` to the rest of the system?**
-  _348 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _High betweenness centrality (0.061) - this node is a cross-community bridge._
+- **What connects `statusLabel`, `isConnected`, `build` to the rest of the system?**
+  _453 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `binance_ws_client.dart` be split into smaller, more focused modules?**
+  _Cohesion score 0.046511627906976744 - nodes in this community are weakly interconnected._
+- **Why does `WatchlistBloc` connect `WatchlistBloc` to `quick_alert_sheet.dart`, `watchlist_bloc.dart`, `markets_page.dart`, `service_locator.dart`, `trade_page.dart`, `markets_bloc.dart`, `Equatable`?**
+  _High betweenness centrality (0.026) - this node is a cross-community bridge._
 - **Should `Apple Runner Delegates` be split into smaller, more focused modules?**
   _Cohesion score 0.07058823529411765 - nodes in this community are weakly interconnected._
-- **Why does `WatchlistBloc` connect `quick_alert_sheet.dart` to `service_locator.dart`, `trade_page.dart`, `markets_page.dart`, `main.dart`, `OrderBookBloc`, `MarketsBloc`, `Equatable`?**
-  _High betweenness centrality (0.033) - this node is a cross-community bridge._
+- **Why does `OrderBookSnapshot` connect `OrderBook Data & Repo` to `binance_market_data_source.dart`, `OrderBook Entities`, `binance_data_layer_test.dart`, `simulated_order_book_data_source.dart`, `order_book_panel.dart`, `OrderBook State Model`, `Equatable`?**
+  _High betweenness centrality (0.023) - this node is a cross-community bridge._
 - **Should `Windows Runner Core` be split into smaller, more focused modules?**
-  _Cohesion score 0.12554112554112554 - nodes in this community are weakly interconnected._
-- **Why does `FlutterWindow` connect `Windows View Controller` to `Windows Message Loop`, `Windows Runner Core`, `Windows Plugin Registry`, `Win32 Window Lifecycle`?**
-  _High betweenness centrality (0.022) - this node is a cross-community bridge._
-- **Should `Linux GTK Runner` be split into smaller, more focused modules?**
-  _Cohesion score 0.08735632183908046 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.11333333333333333 - nodes in this community are weakly interconnected._

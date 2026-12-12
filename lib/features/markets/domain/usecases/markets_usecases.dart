@@ -30,3 +30,16 @@ class GetPriceSeriesUseCase {
     return _repository.getPriceSeries(symbol: symbol, timeframe: timeframe);
   }
 }
+
+class WatchPriceSeriesUseCase {
+  const WatchPriceSeriesUseCase(this._repository);
+
+  final MarketsRepository _repository;
+
+  Stream<Result<List<PricePoint>>> call({
+    required String symbol,
+    required MarketTimeframe timeframe,
+  }) {
+    return _repository.watchPriceSeries(symbol: symbol, timeframe: timeframe);
+  }
+}

@@ -21,20 +21,56 @@ enum MarketFilter {
   final String label;
 }
 
-/// Single price sample on a chart series.
+/// Single price/candlestick sample on a chart series.
 class PricePoint extends Equatable {
   const PricePoint({
     required this.index,
     required this.timestamp,
     required this.price,
+    this.open,
+    this.high,
+    this.low,
+    this.volume,
   });
 
   final int index;
   final DateTime timestamp;
   final double price;
+  final double? open;
+  final double? high;
+  final double? low;
+  final double? volume;
+
+  PricePoint copyWith({
+    int? index,
+    DateTime? timestamp,
+    double? price,
+    double? open,
+    double? high,
+    double? low,
+    double? volume,
+  }) {
+    return PricePoint(
+      index: index ?? this.index,
+      timestamp: timestamp ?? this.timestamp,
+      price: price ?? this.price,
+      open: open ?? this.open,
+      high: high ?? this.high,
+      low: low ?? this.low,
+      volume: volume ?? this.volume,
+    );
+  }
 
   @override
-  List<Object?> get props => [index, timestamp, price];
+  List<Object?> get props => [
+        index,
+        timestamp,
+        price,
+        open,
+        high,
+        low,
+        volume,
+      ];
 }
 
 /// Domain entity representing a tradable market pair and its live 24h snapshot.

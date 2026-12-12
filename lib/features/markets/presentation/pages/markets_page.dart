@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:pulsetrade/core/di/service_locator.dart';
+import 'package:pulsetrade/core/network/binance_ws_client.dart';
 import 'package:pulsetrade/core/theme/app_colors.dart';
 import 'package:pulsetrade/core/theme/app_typography.dart';
 import 'package:pulsetrade/features/markets/domain/entities/market_pair.dart';
@@ -64,11 +66,36 @@ class _MarketsPageState extends State<MarketsPage> {
               BlocBuilder<MarketsBloc, MarketsState>(
                 buildWhen: (prev, curr) => prev.status != curr.status,
                 builder: (context, state) {
-                  return MarketsHeader(
-                    statusLabel: state.status == MarketsStatus.error
-                        ? 'Stream Offline'
-                        : 'Simulated Stream',
-                    isConnected: state.status != MarketsStatus.error,
+                  if (!ServiceLocator.sl.isRegistered<BinanceWsClient>()) {
+                    return MarketsHeader(
+                      statusLabel: state.status == MarketsStatus.error
+                          ? 'Stream Offline'
+                          : 'Simulated Stream',
+                      isConnected: state.status != MarketsStatus.error,
+                    );
+                  }
+                  final wsClient = ServiceLocator.sl<BinanceWsClient>();
+                  return StreamBuilder<WsConnectionState>(
+                    initialData: wsClient.currentConnectionState,
+                    stream: wsClient.connectionState,
+                    builder: (context, snapshot) {
+                      final wsState =
+                          snapshot.data ?? WsConnectionState.connecting;
+                      final label = switch (wsState) {
+                        WsConnectionState.connected => 'Live Binance',
+                        WsConnectionState.connecting => 'Connecting...',
+                        WsConnectionState.reconnecting => 'Reconnecting...',
+                        WsConnectionState.disconnected =>
+                          state.status == MarketsStatus.error
+                              ? 'Stream Offline'
+                              : 'Live Binance',
+                      };
+                      return MarketsHeader(
+                        statusLabel: label,
+                        isConnected: wsState == WsConnectionState.connected ||
+                            state.status == MarketsStatus.loaded,
+                      );
+                    },
                   );
                 },
               ),

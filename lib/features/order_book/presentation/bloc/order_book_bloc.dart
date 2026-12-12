@@ -11,52 +11,63 @@ import 'package:pulsetrade/features/order_book/presentation/bloc/order_book_stat
 class OrderBookBloc extends Bloc<OrderBookEvent, OrderBookState> {
   OrderBookBloc({
     required WatchOrderBookUseCase watchOrderBook,
-    required GetPriceSeriesUseCase getPriceSeries,
+    required WatchPriceSeriesUseCase watchPriceSeries,
   })  : _watchOrderBook = watchOrderBook,
-        _getPriceSeries = getPriceSeries,
+        _watchPriceSeries = watchPriceSeries,
         super(const OrderBookState()) {
-    on<OrderBookPairSelected>(
-      _onPairSelected,
+    on<OrderBookPairSelected>(_onPairSelected);
+    on<OrderBookTimeframeSelected>(_onTimeframeSelected);
+    on<OrderBookDepthRequested>(
+      _onDepthRequested,
       transformer: restartable(),
     );
-    on<OrderBookTimeframeSelected>(
-      _onTimeframeSelected,
+    on<OrderBookSeriesRequested>(
+      _onSeriesRequested,
       transformer: restartable(),
     );
   }
 
   final WatchOrderBookUseCase _watchOrderBook;
-  final GetPriceSeriesUseCase _getPriceSeries;
+  final WatchPriceSeriesUseCase _watchPriceSeries;
 
-  Future<void> _onPairSelected(
+  void _onPairSelected(
     OrderBookPairSelected event,
     Emitter<OrderBookState> emit,
-  ) async {
+  ) {
     emit(
       state.copyWith(
         status: OrderBookStatus.loading,
         selectedSymbol: event.symbol,
+        priceSeries: const [],
         clearError: true,
       ),
     );
-
-    final seriesResult = await _getPriceSeries(
-      symbol: event.symbol,
-      timeframe: state.timeframe,
-    );
-
-    seriesResult.fold(
-      onFailure: (failure) => emit(
-        state.copyWith(
-          status: OrderBookStatus.error,
-          errorMessage: failure.message,
-        ),
-      ),
-      onSuccess: (series) => emit(
-        state.copyWith(priceSeries: series),
+    add(OrderBookDepthRequested(event.symbol));
+    add(
+      OrderBookSeriesRequested(
+        symbol: event.symbol,
+        timeframe: state.timeframe,
       ),
     );
+  }
 
+  void _onTimeframeSelected(
+    OrderBookTimeframeSelected event,
+    Emitter<OrderBookState> emit,
+  ) {
+    emit(state.copyWith(timeframe: event.timeframe));
+    add(
+      OrderBookSeriesRequested(
+        symbol: state.selectedSymbol,
+        timeframe: event.timeframe,
+      ),
+    );
+  }
+
+  Future<void> _onDepthRequested(
+    OrderBookDepthRequested event,
+    Emitter<OrderBookState> emit,
+  ) async {
     await emit.forEach<Result<OrderBookSnapshot>>(
       _watchOrderBook(event.symbol),
       onData: (result) => result.fold(
@@ -64,18 +75,11 @@ class OrderBookBloc extends Bloc<OrderBookEvent, OrderBookState> {
           status: OrderBookStatus.error,
           errorMessage: failure.message,
         ),
-        onSuccess: (snapshot) {
-          final updatedSeries = _syncSeriesTip(
-            state.priceSeries,
-            snapshot.markPrice,
-          );
-          return state.copyWith(
-            status: OrderBookStatus.loaded,
-            snapshot: snapshot,
-            priceSeries: updatedSeries,
-            clearError: true,
-          );
-        },
+        onSuccess: (snapshot) => state.copyWith(
+          status: OrderBookStatus.loaded,
+          snapshot: snapshot,
+          clearError: true,
+        ),
       ),
       onError: (error, _) => state.copyWith(
         status: OrderBookStatus.error,
@@ -84,36 +88,24 @@ class OrderBookBloc extends Bloc<OrderBookEvent, OrderBookState> {
     );
   }
 
-  Future<void> _onTimeframeSelected(
-    OrderBookTimeframeSelected event,
+  Future<void> _onSeriesRequested(
+    OrderBookSeriesRequested event,
     Emitter<OrderBookState> emit,
   ) async {
-    emit(state.copyWith(timeframe: event.timeframe));
-    final seriesResult = await _getPriceSeries(
-      symbol: state.selectedSymbol,
-      timeframe: event.timeframe,
+    await emit.forEach<Result<List<PricePoint>>>(
+      _watchPriceSeries(symbol: event.symbol, timeframe: event.timeframe),
+      onData: (result) => result.fold(
+        onFailure: (failure) => state.copyWith(
+          errorMessage: failure.message,
+        ),
+        onSuccess: (series) => state.copyWith(
+          priceSeries: series,
+          clearError: true,
+        ),
+      ),
+      onError: (error, _) => state.copyWith(
+        errorMessage: error.toString(),
+      ),
     );
-
-    seriesResult.fold(
-      onFailure: (failure) => emit(
-        state.copyWith(errorMessage: failure.message),
-      ),
-      onSuccess: (series) => emit(
-        state.copyWith(priceSeries: series, clearError: true),
-      ),
-    );
-  }
-
-  List<PricePoint> _syncSeriesTip(List<PricePoint> current, double markPrice) {
-    if (current.isEmpty) return current;
-    final last = current.last;
-    return [
-      ...current.sublist(0, current.length - 1),
-      PricePoint(
-        index: last.index,
-        timestamp: last.timestamp,
-        price: markPrice,
-      ),
-    ];
   }
 }

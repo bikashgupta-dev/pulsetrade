@@ -1,11 +1,14 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:pulsetrade/core/error/app_failure.dart';
+import 'package:pulsetrade/core/result/result.dart';
+import 'package:pulsetrade/features/markets/data/datasources/markets_data_source.dart';
 import 'package:pulsetrade/features/markets/domain/entities/market_pair.dart';
 
 /// Simulated live market feed generating realistic crypto ticker updates
 /// and timeframe price series without external network dependencies.
-class SimulatedMarketDataSource {
+class SimulatedMarketDataSource implements MarketsDataSource {
   SimulatedMarketDataSource({Random? random}) : _random = random ?? Random(42) {
     _markets = List<MarketPair>.of(_seedMarkets);
   }
@@ -137,7 +140,12 @@ class SimulatedMarketDataSource {
     return null;
   }
 
-  Stream<List<MarketPair>> watchMarkets() {
+  @override
+  Future<Result<List<MarketPair>>> fetchMarkets() async {
+    return Success<List<MarketPair>>(currentMarkets);
+  }
+
+  Stream<List<MarketPair>> watchRawMarkets() {
     return Stream<List<MarketPair>>.multi((subscriber) {
       _activeListeners++;
       _ensureTickerRunning();
@@ -155,6 +163,54 @@ class SimulatedMarketDataSource {
         }
       };
     });
+  }
+
+  @override
+  Stream<Result<List<MarketPair>>> watchMarkets() {
+    return watchRawMarkets().map<Result<List<MarketPair>>>(
+      Success<List<MarketPair>>.new,
+    );
+  }
+
+  @override
+  Future<Result<List<PricePoint>>> fetchPriceSeries({
+    required String symbol,
+    required MarketTimeframe timeframe,
+  }) async {
+    try {
+      return Success<List<PricePoint>>(
+        getPriceSeries(symbol: symbol, timeframe: timeframe),
+      );
+    } on StateError catch (e) {
+      return FailureResult<List<PricePoint>>(
+        NotFoundFailure(message: e.message, cause: e),
+      );
+    }
+  }
+
+  @override
+  Stream<Result<List<PricePoint>>> watchPriceSeries({
+    required String symbol,
+    required MarketTimeframe timeframe,
+  }) async* {
+    final initial = await fetchPriceSeries(
+      symbol: symbol,
+      timeframe: timeframe,
+    );
+    yield initial;
+    if (initial.isFailure) return;
+
+    final baseSeries = List<PricePoint>.of(initial.valueOrNull ?? const []);
+    await for (final markets in watchRawMarkets()) {
+      final pair = markets.cast<MarketPair?>().firstWhere(
+            (m) => m?.symbol == symbol,
+            orElse: () => null,
+          );
+      if (pair == null || baseSeries.isEmpty) continue;
+      final last = baseSeries.last;
+      baseSeries[baseSeries.length - 1] = last.copyWith(price: pair.price);
+      yield Success<List<PricePoint>>(List<PricePoint>.unmodifiable(baseSeries));
+    }
   }
 
   List<PricePoint> getPriceSeries({

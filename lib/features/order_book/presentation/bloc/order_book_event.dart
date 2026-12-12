@@ -25,3 +25,25 @@ final class OrderBookTimeframeSelected extends OrderBookEvent {
   @override
   List<Object?> get props => [timeframe];
 }
+
+final class OrderBookDepthRequested extends OrderBookEvent {
+  const OrderBookDepthRequested(this.symbol);
+
+  final String symbol;
+
+  @override
+  List<Object?> get props => [symbol];
+}
+
+final class OrderBookSeriesRequested extends OrderBookEvent {
+  const OrderBookSeriesRequested({
+    required this.symbol,
+    required this.timeframe,
+  });
+
+  final String symbol;
+  final MarketTimeframe timeframe;
+
+  @override
+  List<Object?> get props => [symbol, timeframe];
+}

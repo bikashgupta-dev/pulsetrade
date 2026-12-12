@@ -39,33 +39,39 @@ class PairHeaderCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              InkWell(
-                onTap: onSwitchPair,
-                borderRadius: BorderRadius.circular(8),
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 6,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppColors.surfaceHighlight,
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: AppColors.border),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        displayPair,
-                        style: AppTypography.textTheme.titleMedium,
-                      ),
-                      const SizedBox(width: 4),
-                      const Icon(
-                        Icons.keyboard_arrow_down_rounded,
-                        color: AppColors.textSecondary,
-                        size: 18,
-                      ),
-                    ],
+              Flexible(
+                child: InkWell(
+                  onTap: onSwitchPair,
+                  borderRadius: BorderRadius.circular(8),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 6,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.surfaceHighlight,
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(color: AppColors.border),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Flexible(
+                          child: Text(
+                            displayPair,
+                            style: AppTypography.textTheme.titleMedium,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        const SizedBox(width: 4),
+                        const Icon(
+                          Icons.keyboard_arrow_down_rounded,
+                          color: AppColors.textSecondary,
+                          size: 18,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -94,26 +100,39 @@ class PairHeaderCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              Text(
-                pair != null ? Formatters.currency(pair!.price) : '--',
-                style: AppTypography.monoPriceLarge(color: priceColor),
-              ),
-              const Spacer(),
-              if (pair != null)
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Text(
-                      '24H H ${Formatters.price(pair!.high24h)}  L ${Formatters.price(pair!.low24h)}',
-                      style: AppTypography.monoCaption(),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      '24H Vol ${Formatters.compactNumber(pair!.volume24hUsd, prefix: r'$')}',
-                      style: AppTypography.monoCaption(),
-                    ),
-                  ],
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    pair != null ? Formatters.currency(pair!.price) : '--',
+                    style: AppTypography.monoPriceLarge(color: priceColor),
+                  ),
                 ),
+              ),
+              if (pair != null) ...[
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text(
+                        '24H H ${Formatters.price(pair!.high24h)}  L ${Formatters.price(pair!.low24h)}',
+                        style: AppTypography.monoCaption(),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        '24H Vol ${Formatters.compactNumber(pair!.volume24hUsd, prefix: r'$')}',
+                        style: AppTypography.monoCaption(),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ],
           ),
           const SizedBox(height: 12),

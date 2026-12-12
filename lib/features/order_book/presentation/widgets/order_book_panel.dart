@@ -43,23 +43,29 @@ class _OrderBookPanelState extends State<OrderBookPanel> {
         children: [
           Row(
             children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Order Book',
-                    style: AppTypography.textTheme.titleMedium,
-                  ),
-                  if (snapshot != null)
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
                     Text(
-                      'Spread ${Formatters.price(snapshot.spread)} (${snapshot.spreadPercent.toStringAsFixed(3)}%)',
-                      style: AppTypography.monoCaption(
-                        color: AppColors.textSecondary,
-                      ),
+                      'Order Book',
+                      style: AppTypography.textTheme.titleMedium,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ),
-                ],
+                    if (snapshot != null)
+                      Text(
+                        'Spread ${Formatters.price(snapshot.spread)} (${snapshot.spreadPercent.toStringAsFixed(3)}%)',
+                        style: AppTypography.monoCaption(
+                          color: AppColors.textSecondary,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                  ],
+                ),
               ),
-              const Spacer(),
+              const SizedBox(width: 8),
               _LayoutToggle(
                 selected: _layout,
                 onChanged: (next) => setState(() => _layout = next),
@@ -298,13 +304,23 @@ class _DepthRow extends StatelessWidget {
     final priceColor = isBid ? AppColors.bullish : AppColors.bearish;
     final barColor = isBid ? AppColors.bullishDepth : AppColors.bearishDepth;
 
-    final priceWidget = Text(
-      Formatters.price(level.price),
-      style: AppTypography.monoPriceSmall(color: priceColor),
+    final priceWidget = Flexible(
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(
+          Formatters.price(level.price),
+          style: AppTypography.monoPriceSmall(color: priceColor),
+        ),
+      ),
     );
-    final qtyWidget = Text(
-      Formatters.quantity(level.size),
-      style: AppTypography.monoPriceSmall(color: AppColors.textSecondary),
+    final qtyWidget = Flexible(
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(
+          Formatters.quantity(level.size),
+          style: AppTypography.monoPriceSmall(color: AppColors.textSecondary),
+        ),
+      ),
     );
 
     final children = priceFirst

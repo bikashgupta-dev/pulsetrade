@@ -41,21 +41,27 @@ class WatchlistPage extends StatelessWidget {
                         padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
                         child: Row(
                           children: [
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'Watchlist',
-                                  style: AppTypography.textTheme.headlineSmall,
-                                ),
-                                const SizedBox(height: 2),
-                                Text(
-                                  'Saved Pairs & Active Price Alerts',
-                                  style: AppTypography.textTheme.bodySmall,
-                                ),
-                              ],
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'Watchlist',
+                                    style: AppTypography.textTheme.headlineSmall,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                  const SizedBox(height: 2),
+                                  Text(
+                                    'Saved Pairs & Active Price Alerts',
+                                    style: AppTypography.textTheme.bodySmall,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ],
+                              ),
                             ),
-                            const Spacer(),
+                            const SizedBox(width: 8),
                             if (marketsState.allMarkets.isNotEmpty)
                               FilledButton.icon(
                                 onPressed: () => showQuickAlertSheet(
@@ -93,16 +99,25 @@ class WatchlistPage extends StatelessWidget {
                         padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
                         child: Row(
                           children: [
-                            Text(
-                              'FAVORITED PAIRS (${savedPairs.length})',
-                              style: AppTypography.textTheme.labelSmall,
-                            ),
-                            const Spacer(),
-                            if (savedPairs.isNotEmpty)
-                              Text(
-                                'Swipe left to remove',
-                                style: AppTypography.textTheme.bodySmall,
+                            Expanded(
+                              child: Text(
+                                'FAVORITED PAIRS (${savedPairs.length})',
+                                style: AppTypography.textTheme.labelSmall,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
                               ),
+                            ),
+                            if (savedPairs.isNotEmpty) ...[
+                              const SizedBox(width: 8),
+                              Flexible(
+                                child: Text(
+                                  'Swipe left to remove',
+                                  style: AppTypography.textTheme.bodySmall,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ],
                           ],
                         ),
                       ),

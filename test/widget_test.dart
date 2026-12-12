@@ -44,6 +44,7 @@ void main() {
     await ServiceLocator.init(
       watchlistBox: watchlistBox,
       alertsBox: alertsBox,
+      useMockData: true,
     );
     await ServiceLocator.sl<WatchlistRepository>().getSavedPairSymbols();
     await ServiceLocator.sl<WatchlistRepository>().getAlerts();
@@ -87,6 +88,11 @@ void main() {
   testWidgets('PulseTrade renders 3-tab shell and switches tabs', (
     tester,
   ) async {
+    tester.view.physicalSize = const Size(380, 800);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
     final router = AppRouter.createRouter();
     await tester.pumpWidget(PulseTradeApp(router: router));
     await tester.pump(const Duration(milliseconds: 250));

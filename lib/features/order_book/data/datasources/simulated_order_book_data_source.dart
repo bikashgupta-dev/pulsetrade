@@ -1,11 +1,14 @@
 import 'dart:math';
 
+import 'package:pulsetrade/core/error/app_failure.dart';
+import 'package:pulsetrade/core/result/result.dart';
 import 'package:pulsetrade/features/markets/data/datasources/simulated_market_data_source.dart';
+import 'package:pulsetrade/features/order_book/data/datasources/order_book_data_source.dart';
 import 'package:pulsetrade/features/order_book/domain/entities/order_book_entities.dart';
 
 /// Generates synchronized live order book snapshots anchored to the active
 /// pair's mark price from [SimulatedMarketDataSource].
-class SimulatedOrderBookDataSource {
+class SimulatedOrderBookDataSource implements OrderBookDataSource {
   SimulatedOrderBookDataSource(
     this._marketDataSource, {
     Random? random,
@@ -14,17 +17,33 @@ class SimulatedOrderBookDataSource {
   final SimulatedMarketDataSource _marketDataSource;
   final Random _random;
 
-  Stream<OrderBookSnapshot> watchOrderBook(
+  @override
+  Stream<Result<OrderBookSnapshot>> watchOrderBook(
     String symbol, {
-    int depth = 10,
-  }) {
-    return _marketDataSource.watchMarkets().map((markets) {
-      final pair = markets.firstWhere(
-        (m) => m.symbol == symbol,
-        orElse: () => throw StateError('Unknown market symbol: $symbol'),
+    int depth = 15,
+  }) async* {
+    try {
+      await for (final markets in _marketDataSource.watchRawMarkets()) {
+        final pair = markets.firstWhere(
+          (m) => m.symbol == symbol,
+          orElse: () => throw StateError('Unknown market symbol: $symbol'),
+        );
+        yield Success<OrderBookSnapshot>(
+          _buildSnapshot(pair.symbol, pair.price, depth),
+        );
+      }
+    } on StateError catch (e) {
+      yield FailureResult<OrderBookSnapshot>(
+        NotFoundFailure(message: e.message, cause: e),
       );
-      return _buildSnapshot(pair.symbol, pair.price, depth);
-    });
+    } catch (e) {
+      yield FailureResult<OrderBookSnapshot>(
+        NetworkFailure(
+          message: 'Order book stream interrupted for $symbol.',
+          cause: e,
+        ),
+      );
+    }
   }
 
   OrderBookSnapshot _buildSnapshot(String symbol, double markPrice, int depth) {

@@ -1,10 +1,17 @@
+import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:pulsetrade/core/network/binance_api_client.dart';
+import 'package:pulsetrade/core/network/binance_ws_client.dart';
+import 'package:pulsetrade/features/markets/data/datasources/binance_market_data_source.dart';
+import 'package:pulsetrade/features/markets/data/datasources/markets_data_source.dart';
 import 'package:pulsetrade/features/markets/data/datasources/simulated_market_data_source.dart';
 import 'package:pulsetrade/features/markets/data/repositories/markets_repository_impl.dart';
 import 'package:pulsetrade/features/markets/domain/repositories/markets_repository.dart';
 import 'package:pulsetrade/features/markets/domain/usecases/markets_usecases.dart';
 import 'package:pulsetrade/features/markets/presentation/bloc/markets_bloc.dart';
+import 'package:pulsetrade/features/order_book/data/datasources/binance_order_book_data_source.dart';
+import 'package:pulsetrade/features/order_book/data/datasources/order_book_data_source.dart';
 import 'package:pulsetrade/features/order_book/data/datasources/simulated_order_book_data_source.dart';
 import 'package:pulsetrade/features/order_book/data/repositories/order_book_repository_impl.dart';
 import 'package:pulsetrade/features/order_book/domain/repositories/order_book_repository.dart';
@@ -23,6 +30,7 @@ abstract final class ServiceLocator {
   static Future<void> init({
     Box<dynamic>? watchlistBox,
     Box<dynamic>? alertsBox,
+    bool useMockData = false,
   }) async {
     await sl.reset();
 
@@ -31,15 +39,52 @@ abstract final class ServiceLocator {
     final resolvedAlertsBox = alertsBox ??
         await Hive.openBox<dynamic>(WatchlistLocalDataSource.alertsBoxName);
 
-    // Data sources
+    if (useMockData) {
+      sl
+        ..registerLazySingleton<SimulatedMarketDataSource>(
+          SimulatedMarketDataSource.new,
+          dispose: (ds) => ds.dispose(),
+        )
+        ..registerLazySingleton<MarketsDataSource>(
+          () => sl<SimulatedMarketDataSource>(),
+        )
+        ..registerLazySingleton<OrderBookDataSource>(
+          () => SimulatedOrderBookDataSource(sl<SimulatedMarketDataSource>()),
+        );
+    } else {
+      sl
+        ..registerLazySingleton<Dio>(
+          () => Dio(
+            BaseOptions(
+              baseUrl: BinanceApiClient.defaultBaseUrl,
+              connectTimeout: const Duration(seconds: 10),
+              receiveTimeout: const Duration(seconds: 10),
+              headers: const {'Accept': 'application/json'},
+            ),
+          ),
+        )
+        ..registerLazySingleton<BinanceApiClient>(
+          () => BinanceApiClient(dio: sl<Dio>()),
+        )
+        ..registerLazySingleton<BinanceWsClient>(
+          BinanceWsClient.new,
+          dispose: (ws) => ws.dispose(),
+        )
+        ..registerLazySingleton<MarketsDataSource>(
+          () => BinanceMarketDataSource(
+            apiClient: sl<BinanceApiClient>(),
+            wsClient: sl<BinanceWsClient>(),
+          ),
+        )
+        ..registerLazySingleton<OrderBookDataSource>(
+          () => BinanceOrderBookDataSource(
+            apiClient: sl<BinanceApiClient>(),
+            wsClient: sl<BinanceWsClient>(),
+          ),
+        );
+    }
+
     sl
-      ..registerLazySingleton<SimulatedMarketDataSource>(
-        SimulatedMarketDataSource.new,
-        dispose: (ds) => ds.dispose(),
-      )
-      ..registerLazySingleton<SimulatedOrderBookDataSource>(
-        () => SimulatedOrderBookDataSource(sl<SimulatedMarketDataSource>()),
-      )
       ..registerLazySingleton<WatchlistLocalDataSource>(
         () => WatchlistLocalDataSource(
           watchlistBox: resolvedWatchlistBox,
@@ -49,10 +94,10 @@ abstract final class ServiceLocator {
 
       // Repositories
       ..registerLazySingleton<MarketsRepository>(
-        () => MarketsRepositoryImpl(sl<SimulatedMarketDataSource>()),
+        () => MarketsRepositoryImpl(sl<MarketsDataSource>()),
       )
       ..registerLazySingleton<OrderBookRepository>(
-        () => OrderBookRepositoryImpl(sl<SimulatedOrderBookDataSource>()),
+        () => OrderBookRepositoryImpl(sl<OrderBookDataSource>()),
       )
       ..registerLazySingleton<WatchlistRepository>(
         () => WatchlistRepositoryImpl(sl<WatchlistLocalDataSource>()),
@@ -63,6 +108,9 @@ abstract final class ServiceLocator {
       ..registerLazySingleton(() => WatchMarketsUseCase(sl<MarketsRepository>()))
       ..registerLazySingleton(
         () => GetPriceSeriesUseCase(sl<MarketsRepository>()),
+      )
+      ..registerLazySingleton(
+        () => WatchPriceSeriesUseCase(sl<MarketsRepository>()),
       )
       ..registerLazySingleton(
         () => WatchOrderBookUseCase(sl<OrderBookRepository>()),
@@ -95,7 +143,7 @@ abstract final class ServiceLocator {
       ..registerFactory<OrderBookBloc>(
         () => OrderBookBloc(
           watchOrderBook: sl<WatchOrderBookUseCase>(),
-          getPriceSeries: sl<GetPriceSeriesUseCase>(),
+          watchPriceSeries: sl<WatchPriceSeriesUseCase>(),
         ),
       )
       ..registerFactory<WatchlistBloc>(

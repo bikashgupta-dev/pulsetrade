@@ -11,4 +11,9 @@ abstract interface class MarketsRepository {
     required String symbol,
     required MarketTimeframe timeframe,
   });
+
+  Stream<Result<List<PricePoint>>> watchPriceSeries({
+    required String symbol,
+    required MarketTimeframe timeframe,
+  });
 }

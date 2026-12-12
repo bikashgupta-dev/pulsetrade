@@ -66,10 +66,10 @@
     "semantic_hash": "0c3e86af131f6a9e547c80b5ed058914"
   },
   "lib/core/di/service_locator.dart": {
-    "mtime": 1797060200.0994318,
-    "seen": 1797060641.014094,
-    "ast_hash": "fdb2a132ae36d69878810f64dff44455",
-    "semantic_hash": "fdb2a132ae36d69878810f64dff44455"
+    "mtime": 1797063499.6318774,
+    "seen": 1797063589.1452045,
+    "ast_hash": "3c9a570ace285a6d0a1e72156d16bdbf",
+    "semantic_hash": ""
   },
   "lib/core/error/app_failure.dart": {
     "mtime": 1797060053.9024677,
@@ -126,34 +126,34 @@
     "semantic_hash": "356337104c8d5ecb8a0c46a1aab98fb1"
   },
   "lib/features/markets/data/datasources/simulated_market_data_source.dart": {
-    "mtime": 1797062339.9818072,
-    "seen": 1797062660.6379726,
-    "ast_hash": "72cf4a32b6fed1d798227c1d05dd5ee0",
+    "mtime": 1797063482.9930394,
+    "seen": 1797063589.1452045,
+    "ast_hash": "fe963108cb13057b68574b3c4cdc97ce",
     "semantic_hash": ""
   },
   "lib/features/markets/data/repositories/markets_repository_impl.dart": {
-    "mtime": 1797060099.182693,
-    "seen": 1797060641.014094,
-    "ast_hash": "b899b877d9c75226945e236c9ca5be7a",
-    "semantic_hash": "b899b877d9c75226945e236c9ca5be7a"
+    "mtime": 1797063483.3531525,
+    "seen": 1797063589.1452045,
+    "ast_hash": "098f24b380e37164b95fc5141d4730bc",
+    "semantic_hash": ""
   },
   "lib/features/markets/domain/entities/market_pair.dart": {
-    "mtime": 1797062339.514672,
-    "seen": 1797062660.6379726,
-    "ast_hash": "d95ecfb94f713913fec055109a906226",
+    "mtime": 1797063399.5094678,
+    "seen": 1797063589.1452045,
+    "ast_hash": "123f8678f3cd2d83c981d2d2f21ffb11",
     "semantic_hash": ""
   },
   "lib/features/markets/domain/repositories/markets_repository.dart": {
-    "mtime": 1797060085.4480689,
-    "seen": 1797060641.014094,
-    "ast_hash": "5689257dd220486df8fdb07603e6b316",
-    "semantic_hash": "5689257dd220486df8fdb07603e6b316"
+    "mtime": 1797063452.2761433,
+    "seen": 1797063589.1452045,
+    "ast_hash": "f6ea919587d484ccdf6c21bf8e4fc195",
+    "semantic_hash": ""
   },
   "lib/features/markets/domain/usecases/markets_usecases.dart": {
-    "mtime": 1797060085.6505861,
-    "seen": 1797060641.014094,
-    "ast_hash": "644a627e8202803df6bd6785a8fbd556",
-    "semantic_hash": "644a627e8202803df6bd6785a8fbd556"
+    "mtime": 1797063452.4862714,
+    "seen": 1797063589.1452045,
+    "ast_hash": "b6b0a644a680cfaa1564d062e83b6a4d",
+    "semantic_hash": ""
   },
   "lib/features/markets/presentation/bloc/markets_bloc.dart": {
     "mtime": 1797062350.7065113,
@@ -174,22 +174,22 @@
     "semantic_hash": ""
   },
   "lib/features/markets/presentation/pages/markets_page.dart": {
-    "mtime": 1797062371.4670897,
-    "seen": 1797062660.6379726,
-    "ast_hash": "5651ec4e09b470ce478c2c995b5b247d",
+    "mtime": 1797063500.043486,
+    "seen": 1797063589.1452045,
+    "ast_hash": "c38c431e31d2b1d0f72fc3ab3b0a1791",
     "semantic_hash": ""
   },
   "lib/features/order_book/data/datasources/simulated_order_book_data_source.dart": {
-    "mtime": 1797060121.6067488,
-    "seen": 1797060641.014094,
-    "ast_hash": "de8094c190247981c4718ff3e38b245d",
-    "semantic_hash": "de8094c190247981c4718ff3e38b245d"
+    "mtime": 1797063483.1868975,
+    "seen": 1797063589.1452045,
+    "ast_hash": "1ac13cad8ab6730e5daa9985d600c86b",
+    "semantic_hash": ""
   },
   "lib/features/order_book/data/repositories/order_book_repository_impl.dart": {
-    "mtime": 1797060121.8082578,
-    "seen": 1797060641.014094,
-    "ast_hash": "40739db1c41fd7e59931d45a103bb6c8",
-    "semantic_hash": "40739db1c41fd7e59931d45a103bb6c8"
+    "mtime": 1797063483.599627,
+    "seen": 1797063589.1452045,
+    "ast_hash": "a5420cc4f0c527c6c00cb85f1986d19f",
+    "semantic_hash": ""
   },
   "lib/features/order_book/domain/entities/order_book_entities.dart": {
     "mtime": 1797060121.0254686,
@@ -210,16 +210,16 @@
     "semantic_hash": "88a845d1478114c9a873a2b09fb804fc"
   },
   "lib/features/order_book/presentation/bloc/order_book_bloc.dart": {
-    "mtime": 1797060151.9891846,
-    "seen": 1797060641.014094,
-    "ast_hash": "a408e19bc319868befd02c7609c3f9bb",
-    "semantic_hash": "a408e19bc319868befd02c7609c3f9bb"
+    "mtime": 1797063559.5936997,
+    "seen": 1797063589.1452045,
+    "ast_hash": "a3f27a15c555104e21eeac1476f1484e",
+    "semantic_hash": ""
   },
   "lib/features/order_book/presentation/bloc/order_book_event.dart": {
-    "mtime": 1797060151.5791144,
-    "seen": 1797060641.014094,
-    "ast_hash": "300978667baf65ca80f62989e5b80433",
-    "semantic_hash": "300978667baf65ca80f62989e5b80433"
+    "mtime": 1797063559.3878927,
+    "seen": 1797063589.1452045,
+    "ast_hash": "a4bc9575ea445abc85f6fc8302ade9db",
+    "semantic_hash": ""
   },
   "lib/features/order_book/presentation/bloc/order_book_state.dart": {
     "mtime": 1797060151.7838087,
@@ -354,15 +354,15 @@
     "semantic_hash": "93c22dae2d93f3dc1402e121901f582b"
   },
   "pubspec.yaml": {
-    "mtime": 1797060026.4171667,
-    "seen": 1797060641.014094,
-    "ast_hash": "4df6ef88e394e0f7a3839dcceaa4f090",
-    "semantic_hash": "4df6ef88e394e0f7a3839dcceaa4f090"
+    "mtime": 1797063383.2045152,
+    "seen": 1797063589.1452045,
+    "ast_hash": "daf97d8c0c7a08d22c33624f65d166f5",
+    "semantic_hash": ""
   },
   "test/widget_test.dart": {
-    "mtime": 1797062641.903391,
-    "seen": 1797062660.6379726,
-    "ast_hash": "bc6fb4bdd4bd37e4dcc149e35f15ef86",
+    "mtime": 1797063518.201878,
+    "seen": 1797063589.1452045,
+    "ast_hash": "59ef62d3c8ef57f228d642a29ccc3336",
     "semantic_hash": ""
   },
   "web/manifest.json": {
@@ -438,9 +438,9 @@
     "semantic_hash": ""
   },
   "lib/features/markets/presentation/widgets/market_list_tile.dart": {
-    "mtime": 1797062371.0461495,
-    "seen": 1797062660.6379726,
-    "ast_hash": "feb474d9bfc965d104cbe5b962ad37c4",
+    "mtime": 1797062941.567367,
+    "seen": 1797063589.1452045,
+    "ast_hash": "4e5b5be703078603cdff08063e3ec8b3",
     "semantic_hash": ""
   },
   "lib/features/markets/presentation/widgets/markets_empty_state.dart": {
@@ -759,6 +759,66 @@
     "mtime": 1760114292.477384,
     "seen": 1797062660.6379726,
     "ast_hash": "301a7604d45b3e739efc881eb04896ea",
+    "semantic_hash": ""
+  },
+  "devtools_options.yaml": {
+    "mtime": 1797062731.2033403,
+    "seen": 1797062880.622808,
+    "ast_hash": "d1ff5187b1b67653e7357395895e8449",
+    "semantic_hash": ""
+  },
+  "lib/core/network/binance_api_client.dart": {
+    "mtime": 1797063558.3487697,
+    "seen": 1797063589.1452045,
+    "ast_hash": "34d7829af0b925e17b77e302ada2ec13",
+    "semantic_hash": ""
+  },
+  "lib/core/network/binance_ws_client.dart": {
+    "mtime": 1797063424.3031428,
+    "seen": 1797063589.1452045,
+    "ast_hash": "ffa9d24efc9e18f870e502ee7fba0637",
+    "semantic_hash": ""
+  },
+  "lib/core/utils/json_parsers.dart": {
+    "mtime": 1797063399.267001,
+    "seen": 1797063589.1452045,
+    "ast_hash": "9583ce39956ff7a17c5334dd3d1872f2",
+    "semantic_hash": ""
+  },
+  "lib/features/markets/data/datasources/binance_market_data_source.dart": {
+    "mtime": 1797063452.9431846,
+    "seen": 1797063589.1452045,
+    "ast_hash": "6a3a034c254473d1bdcb2fe33aa3d58b",
+    "semantic_hash": ""
+  },
+  "lib/features/markets/data/datasources/markets_data_source.dart": {
+    "mtime": 1797063452.706121,
+    "seen": 1797063589.1452045,
+    "ast_hash": "463485e7fd3c0a2ce04e47d82a860765",
+    "semantic_hash": ""
+  },
+  "lib/features/markets/data/models/binance_symbol_mapper.dart": {
+    "mtime": 1797063399.7619293,
+    "seen": 1797063589.1452045,
+    "ast_hash": "70ec7883b1d6f64b368f5ba6eb0a5fb7",
+    "semantic_hash": ""
+  },
+  "lib/features/order_book/data/datasources/binance_order_book_data_source.dart": {
+    "mtime": 1797063559.182864,
+    "seen": 1797063589.1452045,
+    "ast_hash": "7e5d8a80c2a857d0b1574e2aaa4af2c2",
+    "semantic_hash": ""
+  },
+  "lib/features/order_book/data/datasources/order_book_data_source.dart": {
+    "mtime": 1797063453.1630654,
+    "seen": 1797063589.1452045,
+    "ast_hash": "c96cf0c9ff47e37b772f2ecdf5d3198d",
+    "semantic_hash": ""
+  },
+  "test/binance_data_layer_test.dart": {
+    "mtime": 1797063559.8009176,
+    "seen": 1797063589.1452045,
+    "ast_hash": "b13b18e5101b8db8b7733175c99fd528",
     "semantic_hash": ""
   }
 }
