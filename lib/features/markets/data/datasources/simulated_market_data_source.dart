@@ -55,6 +55,18 @@ class SimulatedMarketDataSource {
       sparkline: [199.5, 202.1, 204.8, 203.9, 208.2, 211.0, 212.5, 214.64],
     ),
     MarketPair(
+      symbol: 'BNB-USDT',
+      baseAsset: 'BNB',
+      quoteAsset: 'USDT',
+      name: 'BNB',
+      price: 684.30,
+      change24hPercent: 1.94,
+      high24h: 692.10,
+      low24h: 668.50,
+      volume24hUsd: 2340000000,
+      sparkline: [671.0, 674.5, 673.2, 678.0, 679.8, 681.2, 682.9, 684.30],
+    ),
+    MarketPair(
       symbol: 'AVAX-USDT',
       baseAsset: 'AVAX',
       quoteAsset: 'USDT',
@@ -158,19 +170,15 @@ class SimulatedMarketDataSource {
     final now = DateTime.now();
     final step = switch (timeframe) {
       MarketTimeframe.m1 => const Duration(minutes: 1),
-      MarketTimeframe.m5 => const Duration(minutes: 5),
       MarketTimeframe.m15 => const Duration(minutes: 15),
       MarketTimeframe.h1 => const Duration(hours: 1),
-      MarketTimeframe.h4 => const Duration(hours: 4),
       MarketTimeframe.d1 => const Duration(days: 1),
     };
 
     final volatility = switch (timeframe) {
       MarketTimeframe.m1 => 0.0022,
-      MarketTimeframe.m5 => 0.0045,
       MarketTimeframe.m15 => 0.0075,
       MarketTimeframe.h1 => 0.013,
-      MarketTimeframe.h4 => 0.022,
       MarketTimeframe.d1 => 0.036,
     };
 

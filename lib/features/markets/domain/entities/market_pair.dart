@@ -3,11 +3,9 @@ import 'package:equatable/equatable.dart';
 /// Supported chart and market summary timeframes.
 enum MarketTimeframe {
   m1('1m'),
-  m5('5m'),
   m15('15m'),
-  h1('1H'),
-  h4('4H'),
-  d1('1D');
+  h1('1h'),
+  d1('1d');
 
   const MarketTimeframe(this.label);
   final String label;
@@ -16,8 +14,8 @@ enum MarketTimeframe {
 /// Filter tabs for the Markets list view.
 enum MarketFilter {
   all('All'),
-  gainers('Gainers'),
-  losers('Losers');
+  topMovers('Top Movers'),
+  watchlist('Watchlist');
 
   const MarketFilter(this.label);
   final String label;
@@ -66,7 +64,8 @@ class MarketPair extends Equatable {
   final double volume24hUsd;
   final List<double> sparkline;
 
-  String get displayPair => '$baseAsset/$quoteAsset';
+  String get displayPair => '$baseAsset / $quoteAsset';
+  String get compactSymbol => '$baseAsset$quoteAsset';
   bool get isBullish => change24hPercent >= 0;
 
   MarketPair copyWith({

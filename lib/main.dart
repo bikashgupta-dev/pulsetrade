@@ -33,14 +33,17 @@ class PulseTradeApp extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider<MarketsBloc>(
+          lazy: false,
           create: (_) =>
               ServiceLocator.sl<MarketsBloc>()..add(const MarketsStarted()),
         ),
         BlocProvider<OrderBookBloc>(
+          lazy: false,
           create: (_) => ServiceLocator.sl<OrderBookBloc>()
             ..add(const OrderBookPairSelected('BTC-USDT')),
         ),
         BlocProvider<WatchlistBloc>(
+          lazy: false,
           create: (_) =>
               ServiceLocator.sl<WatchlistBloc>()..add(const WatchlistStarted()),
         ),

@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hive_flutter/hive_flutter.dart';
@@ -10,6 +10,7 @@ import 'package:pulsetrade/core/result/result.dart';
 import 'package:pulsetrade/core/router/app_router.dart';
 import 'package:pulsetrade/core/utils/formatters.dart';
 import 'package:pulsetrade/features/watchlist/data/datasources/watchlist_local_data_source.dart';
+import 'package:pulsetrade/features/watchlist/domain/repositories/watchlist_repository.dart';
 import 'package:pulsetrade/main.dart';
 
 void main() {
@@ -44,6 +45,8 @@ void main() {
       watchlistBox: watchlistBox,
       alertsBox: alertsBox,
     );
+    await ServiceLocator.sl<WatchlistRepository>().getSavedPairSymbols();
+    await ServiceLocator.sl<WatchlistRepository>().getAlerts();
   });
 
   tearDown(() async {
@@ -86,21 +89,51 @@ void main() {
   ) async {
     final router = AppRouter.createRouter();
     await tester.pumpWidget(PulseTradeApp(router: router));
-    await tester.pump(const Duration(milliseconds: 200));
+    await tester.pump(const Duration(milliseconds: 250));
 
     expect(find.text('PulseTrade'), findsOneWidget);
+    expect(find.text('Simulated Stream'), findsOneWidget);
     expect(find.text('Markets'), findsOneWidget);
     expect(find.text('Trade'), findsOneWidget);
-    expect(find.text('Watchlist'), findsOneWidget);
-    expect(find.text('BTC/USDT'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.text('Watchlist'),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.textContaining('BTC/USDT', findRichText: true),
+      findsOneWidget,
+    );
+    expect(
+      find.textContaining('BNB/USDT', findRichText: true),
+      findsOneWidget,
+    );
+    expect(find.text('BNBUSDT'), findsNothing);
+    expect(find.text('Top Movers'), findsOneWidget);
 
-    await tester.tap(find.text('Trade'));
-    await tester.pump(const Duration(milliseconds: 200));
-    expect(find.text('Live Order Book'), findsOneWidget);
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.text('Trade'),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 250));
+    expect(find.text('Order Book'), findsOneWidget);
+    expect(find.text('Set Price Alert'), findsOneWidget);
+    expect(find.text('Stacked'), findsOneWidget);
 
-    await tester.tap(find.text('Watchlist'));
-    await tester.pump(const Duration(milliseconds: 200));
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.text('Watchlist'),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 250));
     expect(find.text('Saved Pairs & Active Price Alerts'), findsOneWidget);
+    expect(find.text('FAVORITED PAIRS (3)'), findsOneWidget);
+    expect(find.text('ACTIVE'), findsOneWidget);
 
     // Dispose widget tree cleanly before tearDown resets GetIt & timers.
     await tester.pumpWidget(const SizedBox.shrink());

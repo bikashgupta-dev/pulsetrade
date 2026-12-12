@@ -126,10 +126,10 @@
     "semantic_hash": "356337104c8d5ecb8a0c46a1aab98fb1"
   },
   "lib/features/markets/data/datasources/simulated_market_data_source.dart": {
-    "mtime": 1797060418.0687075,
-    "seen": 1797060641.014094,
-    "ast_hash": "427af7a3ff3463a4011df04672131694",
-    "semantic_hash": "427af7a3ff3463a4011df04672131694"
+    "mtime": 1797062339.9818072,
+    "seen": 1797062660.6379726,
+    "ast_hash": "72cf4a32b6fed1d798227c1d05dd5ee0",
+    "semantic_hash": ""
   },
   "lib/features/markets/data/repositories/markets_repository_impl.dart": {
     "mtime": 1797060099.182693,
@@ -138,10 +138,10 @@
     "semantic_hash": "b899b877d9c75226945e236c9ca5be7a"
   },
   "lib/features/markets/domain/entities/market_pair.dart": {
-    "mtime": 1797060085.2247505,
-    "seen": 1797060641.014094,
-    "ast_hash": "7f7f463dee689016894ab38e823d8008",
-    "semantic_hash": "7f7f463dee689016894ab38e823d8008"
+    "mtime": 1797062339.514672,
+    "seen": 1797062660.6379726,
+    "ast_hash": "d95ecfb94f713913fec055109a906226",
+    "semantic_hash": ""
   },
   "lib/features/markets/domain/repositories/markets_repository.dart": {
     "mtime": 1797060085.4480689,
@@ -156,28 +156,28 @@
     "semantic_hash": "644a627e8202803df6bd6785a8fbd556"
   },
   "lib/features/markets/presentation/bloc/markets_bloc.dart": {
-    "mtime": 1797060099.7586482,
-    "seen": 1797060641.014094,
-    "ast_hash": "e8841f5951b1a01dc677205b58f9ffe8",
-    "semantic_hash": "e8841f5951b1a01dc677205b58f9ffe8"
+    "mtime": 1797062350.7065113,
+    "seen": 1797062660.6379726,
+    "ast_hash": "c33c0de7af1be11a929f428da2311171",
+    "semantic_hash": ""
   },
   "lib/features/markets/presentation/bloc/markets_event.dart": {
-    "mtime": 1797060099.383719,
-    "seen": 1797060641.014094,
-    "ast_hash": "7b41e41785f88705f27d20c60eba627b",
-    "semantic_hash": "7b41e41785f88705f27d20c60eba627b"
+    "mtime": 1797062350.245112,
+    "seen": 1797062660.6379726,
+    "ast_hash": "078de29f6f30149aa96de1aabb38f6a7",
+    "semantic_hash": ""
   },
   "lib/features/markets/presentation/bloc/markets_state.dart": {
-    "mtime": 1797060099.5602663,
-    "seen": 1797060641.014094,
-    "ast_hash": "8337ec8ccb14e1f175a4c0d1bfc2e314",
-    "semantic_hash": "8337ec8ccb14e1f175a4c0d1bfc2e314"
+    "mtime": 1797062350.4863956,
+    "seen": 1797062660.6379726,
+    "ast_hash": "e6198996a0478b8aa2fc0a406e5f2e4f",
+    "semantic_hash": ""
   },
   "lib/features/markets/presentation/pages/markets_page.dart": {
-    "mtime": 1797060120.825758,
-    "seen": 1797060641.014094,
-    "ast_hash": "306d9aa19956976c76f177870c8abc74",
-    "semantic_hash": "306d9aa19956976c76f177870c8abc74"
+    "mtime": 1797062859.7390468,
+    "seen": 1797062880.622808,
+    "ast_hash": "d70984daae96054a89df3036eba82a82",
+    "semantic_hash": ""
   },
   "lib/features/order_book/data/datasources/simulated_order_book_data_source.dart": {
     "mtime": 1797060121.6067488,
@@ -228,10 +228,10 @@
     "semantic_hash": "153c85c742a9cbe6084d4e40ae49a5d0"
   },
   "lib/features/order_book/presentation/pages/trade_page.dart": {
-    "mtime": 1797060186.3991623,
-    "seen": 1797060641.014094,
-    "ast_hash": "80edba804cd5cfb0f071744f4a3b2e1d",
-    "semantic_hash": "80edba804cd5cfb0f071744f4a3b2e1d"
+    "mtime": 1797062400.9794643,
+    "seen": 1797062660.6379726,
+    "ast_hash": "8d4e7397b15e14c90c23d1c65284e29e",
+    "semantic_hash": ""
   },
   "lib/features/watchlist/data/datasources/watchlist_local_data_source.dart": {
     "mtime": 1797060135.838898,
@@ -282,10 +282,10 @@
     "semantic_hash": "e0db2d528458adb85147b93b125077f3"
   },
   "lib/features/watchlist/presentation/pages/watchlist_page.dart": {
-    "mtime": 1797060186.592434,
-    "seen": 1797060641.014094,
-    "ast_hash": "f2e71ec1a673a8a2b05ab9acebdaaa5d",
-    "semantic_hash": "f2e71ec1a673a8a2b05ab9acebdaaa5d"
+    "mtime": 1797062420.025325,
+    "seen": 1797062660.6379726,
+    "ast_hash": "d3aa13b439fd1c4df9f4051619325c18",
+    "semantic_hash": ""
   },
   "lib/features/watchlist/presentation/widgets/quick_alert_sheet.dart": {
     "mtime": 1797060186.1920547,
@@ -294,10 +294,10 @@
     "semantic_hash": "a2013808e178b9ffdb58ff4b011e7adc"
   },
   "lib/main.dart": {
-    "mtime": 1797060600.9493089,
-    "seen": 1797060641.014094,
-    "ast_hash": "08fdf6f0366b0291e932067e97a8efeb",
-    "semantic_hash": "08fdf6f0366b0291e932067e97a8efeb"
+    "mtime": 1797062555.1988919,
+    "seen": 1797062660.6379726,
+    "ast_hash": "f781f9b9826eb6370b722380fd34d1f2",
+    "semantic_hash": ""
   },
   "linux/flutter/generated_plugin_registrant.cc": {
     "mtime": 1797060015.4436193,
@@ -360,10 +360,10 @@
     "semantic_hash": "4df6ef88e394e0f7a3839dcceaa4f090"
   },
   "test/widget_test.dart": {
-    "mtime": 1797060504.2006671,
-    "seen": 1797060641.014094,
-    "ast_hash": "d712b31bc4bc8297b8545391007bb030",
-    "semantic_hash": "d712b31bc4bc8297b8545391007bb030"
+    "mtime": 1797062859.947868,
+    "seen": 1797062880.622808,
+    "ast_hash": "5faadaaf2eb2a8077e4d73ccd1edb9d1",
+    "semantic_hash": ""
   },
   "web/manifest.json": {
     "mtime": 1797060012.1917725,
@@ -430,5 +430,341 @@
     "seen": 1797060641.014094,
     "ast_hash": "7569387d58711ab975940f4df3b4bcda",
     "semantic_hash": "7569387d58711ab975940f4df3b4bcda"
+  },
+  "lib/features/markets/presentation/widgets/market_filter_bar.dart": {
+    "mtime": 1797062370.8397584,
+    "seen": 1797062660.6379726,
+    "ast_hash": "a096a28a81b81c6a0ca3e07dec37b5b4",
+    "semantic_hash": ""
+  },
+  "lib/features/markets/presentation/widgets/market_list_tile.dart": {
+    "mtime": 1797062859.540238,
+    "seen": 1797062880.622808,
+    "ast_hash": "4e5b5be703078603cdff08063e3ec8b3",
+    "semantic_hash": ""
+  },
+  "lib/features/markets/presentation/widgets/markets_empty_state.dart": {
+    "mtime": 1797062371.2636306,
+    "seen": 1797062660.6379726,
+    "ast_hash": "ce0b611c8197fcc458a9977c4f423f9f",
+    "semantic_hash": ""
+  },
+  "lib/features/markets/presentation/widgets/markets_header.dart": {
+    "mtime": 1797062370.6165786,
+    "seen": 1797062660.6379726,
+    "ast_hash": "007b71299c4ae71493967125c76e3d16",
+    "semantic_hash": ""
+  },
+  "lib/features/order_book/presentation/widgets/order_book_panel.dart": {
+    "mtime": 1797062400.7491083,
+    "seen": 1797062660.6379726,
+    "ast_hash": "8455d919947ef57b0f8b10a637c01c6f",
+    "semantic_hash": ""
+  },
+  "lib/features/order_book/presentation/widgets/pair_header_card.dart": {
+    "mtime": 1797062400.342485,
+    "seen": 1797062660.6379726,
+    "ast_hash": "58ee7820d6dc8ba02494e504cec28b07",
+    "semantic_hash": ""
+  },
+  "lib/features/order_book/presentation/widgets/pair_selector_sheet.dart": {
+    "mtime": 1797062400.1035597,
+    "seen": 1797062660.6379726,
+    "ast_hash": "7d0b99d6e3a2be022db3e9ed7925d457",
+    "semantic_hash": ""
+  },
+  "lib/features/order_book/presentation/widgets/price_chart_card.dart": {
+    "mtime": 1797062400.5496602,
+    "seen": 1797062660.6379726,
+    "ast_hash": "5b76adc74692b3bd7065593d1b27de5f",
+    "semantic_hash": ""
+  },
+  "lib/features/watchlist/presentation/widgets/price_alert_tile.dart": {
+    "mtime": 1797062419.6049643,
+    "seen": 1797062660.6379726,
+    "ast_hash": "5edfd5cfa231f7d8809cde81eaab4e0b",
+    "semantic_hash": ""
+  },
+  "lib/features/watchlist/presentation/widgets/watchlist_empty_state.dart": {
+    "mtime": 1797062419.8256025,
+    "seen": 1797062660.6379726,
+    "ast_hash": "b2d2001f6d39b260e891676f01c12304",
+    "semantic_hash": ""
+  },
+  "lib/features/watchlist/presentation/widgets/watchlist_pair_tile.dart": {
+    "mtime": 1797062419.3919914,
+    "seen": 1797062660.6379726,
+    "ast_hash": "00bd4b41819d57e94db66555f9fdd58a",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1797060012.1511376,
+    "seen": 1797062660.6379726,
+    "ast_hash": "be51461485d0bfb253f832e869dc9d3b",
+    "semantic_hash": ""
+  },
+  "ios/Runner/Assets.xcassets/LaunchImage.imageset/README.md": {
+    "mtime": 1758123374.9887383,
+    "seen": 1797062660.6379726,
+    "ast_hash": "f7ee1b402881509d197f34963e569927",
+    "semantic_hash": ""
+  },
+  "linux/CMakeLists.txt": {
+    "mtime": 1797060011.8265364,
+    "seen": 1797062660.6379726,
+    "ast_hash": "4cefd6dad1ecd9eb8291701403945d7c",
+    "semantic_hash": ""
+  },
+  "linux/flutter/CMakeLists.txt": {
+    "mtime": 1758123375.1820922,
+    "seen": 1797062660.6379726,
+    "ast_hash": "2195470ce31675d31db5a37590d011f6",
+    "semantic_hash": ""
+  },
+  "linux/runner/CMakeLists.txt": {
+    "mtime": 1758123375.1900513,
+    "seen": 1797062660.6379726,
+    "ast_hash": "30cc1614b16214b66c014af09ba699eb",
+    "semantic_hash": ""
+  },
+  "web/index.html": {
+    "mtime": 1797060012.1855066,
+    "seen": 1797062660.6379726,
+    "ast_hash": "947452ae21b4cae5b829badb016ce9da",
+    "semantic_hash": ""
+  },
+  "windows/CMakeLists.txt": {
+    "mtime": 1797060012.2163258,
+    "seen": 1797062660.6379726,
+    "ast_hash": "6c33ca84479dffc3209784ab13210b08",
+    "semantic_hash": ""
+  },
+  "windows/flutter/CMakeLists.txt": {
+    "mtime": 1758123375.6189928,
+    "seen": 1797062660.6379726,
+    "ast_hash": "bbf66fed5180bd9ae8198b8d7c4a0001",
+    "semantic_hash": ""
+  },
+  "windows/runner/CMakeLists.txt": {
+    "mtime": 1758123375.6291907,
+    "seen": 1797062660.6379726,
+    "ast_hash": "028602ab9754bffe716659ada7590d29",
+    "semantic_hash": ""
+  },
+  "android/app/src/main/res/mipmap-hdpi/ic_launcher.png": {
+    "mtime": 1758123374.7147806,
+    "seen": 1797062660.6379726,
+    "ast_hash": "13e9c72ec37fac220397aa819fa1ef2d",
+    "semantic_hash": ""
+  },
+  "android/app/src/main/res/mipmap-mdpi/ic_launcher.png": {
+    "mtime": 1758123374.7247384,
+    "seen": 1797062660.6379726,
+    "ast_hash": "6270344430679711b81476e29878caa7",
+    "semantic_hash": ""
+  },
+  "android/app/src/main/res/mipmap-xhdpi/ic_launcher.png": {
+    "mtime": 1758123374.734741,
+    "seen": 1797062660.6379726,
+    "ast_hash": "a0a8db5985280b3679d99a820ae2db79",
+    "semantic_hash": ""
+  },
+  "android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png": {
+    "mtime": 1758123374.7437363,
+    "seen": 1797062660.6379726,
+    "ast_hash": "afe1b655b9f32da22f9a4301bb8e6ba8",
+    "semantic_hash": ""
+  },
+  "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png": {
+    "mtime": 1758123374.7527363,
+    "seen": 1797062660.6379726,
+    "ast_hash": "57838d52c318faff743130c3fcfae0c6",
+    "semantic_hash": ""
+  },
+  "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png": {
+    "mtime": 1760114292.4147682,
+    "seen": 1797062660.6379726,
+    "ast_hash": "c785f8932297af4acd5f5ccb7630f01c",
+    "semantic_hash": ""
+  },
+  "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@1x.png": {
+    "mtime": 1760114292.4157681,
+    "seen": 1797062660.6379726,
+    "ast_hash": "a2f8558fb1d42514111fbbb19fb67314",
+    "semantic_hash": ""
+  },
+  "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@2x.png": {
+    "mtime": 1760114292.4137676,
+    "seen": 1797062660.6379726,
+    "ast_hash": "2247a840b6ee72b8a069208af170e5b1",
+    "semantic_hash": ""
+  },
+  "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@3x.png": {
+    "mtime": 1760114292.4177675,
+    "seen": 1797062660.6379726,
+    "ast_hash": "1b3b1538136316263c7092951e923e9d",
+    "semantic_hash": ""
+  },
+  "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@1x.png": {
+    "mtime": 1760114292.4212742,
+    "seen": 1797062660.6379726,
+    "ast_hash": "be8887071dd7ec39cb754d236aa9584f",
+    "semantic_hash": ""
+  },
+  "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@2x.png": {
+    "mtime": 1760114292.4097679,
+    "seen": 1797062660.6379726,
+    "ast_hash": "043119ef4faa026ff82bd03f241e5338",
+    "semantic_hash": ""
+  },
+  "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@3x.png": {
+    "mtime": 1760114292.4167674,
+    "seen": 1797062660.6379726,
+    "ast_hash": "2b1452c4c1bda6177b4fbbb832df217f",
+    "semantic_hash": ""
+  },
+  "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@1x.png": {
+    "mtime": 1760114292.4107687,
+    "seen": 1797062660.6379726,
+    "ast_hash": "2247a840b6ee72b8a069208af170e5b1",
+    "semantic_hash": ""
+  },
+  "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@2x.png": {
+    "mtime": 1760114292.4197676,
+    "seen": 1797062660.6379726,
+    "ast_hash": "8245359312aea1b0d2412f79a07b0ca5",
+    "semantic_hash": ""
+  },
+  "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@3x.png": {
+    "mtime": 1760114292.411769,
+    "seen": 1797062660.6379726,
+    "ast_hash": "5b3c0902200ce596e9848f22e1f0fe0e",
+    "semantic_hash": ""
+  },
+  "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@2x.png": {
+    "mtime": 1760114292.4137676,
+    "seen": 1797062660.6379726,
+    "ast_hash": "5b3c0902200ce596e9848f22e1f0fe0e",
+    "semantic_hash": ""
+  },
+  "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@3x.png": {
+    "mtime": 1760114292.408767,
+    "seen": 1797062660.6379726,
+    "ast_hash": "e419d22a37bc40ba185aca1acb6d4ac6",
+    "semantic_hash": ""
+  },
+  "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@1x.png": {
+    "mtime": 1760114292.412768,
+    "seen": 1797062660.6379726,
+    "ast_hash": "36c0d7a7132bdde18898ffdfcfcdc4d2",
+    "semantic_hash": ""
+  },
+  "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@2x.png": {
+    "mtime": 1760114292.4222815,
+    "seen": 1797062660.6379726,
+    "ast_hash": "643842917530acf4c5159ae851b0baf2",
+    "semantic_hash": ""
+  },
+  "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-83.5x83.5@2x.png": {
+    "mtime": 1760114292.4197676,
+    "seen": 1797062660.6379726,
+    "ast_hash": "665cb5e3c5729da6d639d26eff47a503",
+    "semantic_hash": ""
+  },
+  "ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage.png": {
+    "mtime": 1760114292.4067702,
+    "seen": 1797062660.6379726,
+    "ast_hash": "978c1bee49d7ad5fc1a4d81099b13e18",
+    "semantic_hash": ""
+  },
+  "ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@2x.png": {
+    "mtime": 1760114292.4067702,
+    "seen": 1797062660.6379726,
+    "ast_hash": "978c1bee49d7ad5fc1a4d81099b13e18",
+    "semantic_hash": ""
+  },
+  "ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@3x.png": {
+    "mtime": 1760114292.405761,
+    "seen": 1797062660.6379726,
+    "ast_hash": "978c1bee49d7ad5fc1a4d81099b13e18",
+    "semantic_hash": ""
+  },
+  "macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_1024.png": {
+    "mtime": 1760114292.402552,
+    "seen": 1797062660.6379726,
+    "ast_hash": "c9becc9105f8cabce934d20c7bfb6aac",
+    "semantic_hash": ""
+  },
+  "macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_128.png": {
+    "mtime": 1760114292.3975506,
+    "seen": 1797062660.6379726,
+    "ast_hash": "3ded30823804caaa5ccc944067c54a36",
+    "semantic_hash": ""
+  },
+  "macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_16.png": {
+    "mtime": 1760114292.3995512,
+    "seen": 1797062660.6379726,
+    "ast_hash": "8bf511604bc6ed0a6aeb380c5113fdcf",
+    "semantic_hash": ""
+  },
+  "macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_256.png": {
+    "mtime": 1760114292.403551,
+    "seen": 1797062660.6379726,
+    "ast_hash": "dfe2c93d1536ae02f085cc63faa3430e",
+    "semantic_hash": ""
+  },
+  "macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_32.png": {
+    "mtime": 1760114292.40055,
+    "seen": 1797062660.6379726,
+    "ast_hash": "8e0ae58e362a6636bdfccbc04da2c58c",
+    "semantic_hash": ""
+  },
+  "macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_512.png": {
+    "mtime": 1760114292.3985507,
+    "seen": 1797062660.6379726,
+    "ast_hash": "0ad44039155424738917502c69667699",
+    "semantic_hash": ""
+  },
+  "macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_64.png": {
+    "mtime": 1760114292.3965542,
+    "seen": 1797062660.6379726,
+    "ast_hash": "04e7b6ef05346c70b663ca1d97de3ad5",
+    "semantic_hash": ""
+  },
+  "web/favicon.png": {
+    "mtime": 1758123375.507987,
+    "seen": 1797062660.6379726,
+    "ast_hash": "5dcef449791fa27946b3d35ad8803796",
+    "semantic_hash": ""
+  },
+  "web/icons/Icon-192.png": {
+    "mtime": 1758123375.5590298,
+    "seen": 1797062660.6379726,
+    "ast_hash": "ac9a721a12bbc803b44f645561ecb1e1",
+    "semantic_hash": ""
+  },
+  "web/icons/Icon-512.png": {
+    "mtime": 1758123375.5749846,
+    "seen": 1797062660.6379726,
+    "ast_hash": "96e752610906ba2a93c65f8abe1645f1",
+    "semantic_hash": ""
+  },
+  "web/icons/Icon-maskable-192.png": {
+    "mtime": 1760114292.4783845,
+    "seen": 1797062660.6379726,
+    "ast_hash": "c457ef57daa1d16f64b27b786ec2ea3c",
+    "semantic_hash": ""
+  },
+  "web/icons/Icon-maskable-512.png": {
+    "mtime": 1760114292.477384,
+    "seen": 1797062660.6379726,
+    "ast_hash": "301a7604d45b3e739efc881eb04896ea",
+    "semantic_hash": ""
+  },
+  "devtools_options.yaml": {
+    "mtime": 1797062731.2033403,
+    "seen": 1797062880.622808,
+    "ast_hash": "d1ff5187b1b67653e7357395895e8449",
+    "semantic_hash": ""
   }
 }

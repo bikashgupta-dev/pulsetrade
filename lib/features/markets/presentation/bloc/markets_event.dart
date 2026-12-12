@@ -38,3 +38,12 @@ final class MarketsTimeframeChanged extends MarketsEvent {
   @override
   List<Object?> get props => [timeframe];
 }
+
+final class MarketsWatchlistSynced extends MarketsEvent {
+  const MarketsWatchlistSynced(this.savedSymbols);
+
+  final Set<String> savedSymbols;
+
+  @override
+  List<Object?> get props => [savedSymbols];
+}

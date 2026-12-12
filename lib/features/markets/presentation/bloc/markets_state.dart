@@ -8,6 +8,7 @@ class MarketsState extends Equatable {
     this.status = MarketsStatus.initial,
     this.allMarkets = const [],
     this.filteredMarkets = const [],
+    this.watchlistSymbols = const {},
     this.searchQuery = '',
     this.filter = MarketFilter.all,
     this.timeframe = MarketTimeframe.h1,
@@ -17,6 +18,7 @@ class MarketsState extends Equatable {
   final MarketsStatus status;
   final List<MarketPair> allMarkets;
   final List<MarketPair> filteredMarkets;
+  final Set<String> watchlistSymbols;
   final String searchQuery;
   final MarketFilter filter;
   final MarketTimeframe timeframe;
@@ -26,6 +28,7 @@ class MarketsState extends Equatable {
     MarketsStatus? status,
     List<MarketPair>? allMarkets,
     List<MarketPair>? filteredMarkets,
+    Set<String>? watchlistSymbols,
     String? searchQuery,
     MarketFilter? filter,
     MarketTimeframe? timeframe,
@@ -36,6 +39,7 @@ class MarketsState extends Equatable {
       status: status ?? this.status,
       allMarkets: allMarkets ?? this.allMarkets,
       filteredMarkets: filteredMarkets ?? this.filteredMarkets,
+      watchlistSymbols: watchlistSymbols ?? this.watchlistSymbols,
       searchQuery: searchQuery ?? this.searchQuery,
       filter: filter ?? this.filter,
       timeframe: timeframe ?? this.timeframe,
@@ -48,6 +52,7 @@ class MarketsState extends Equatable {
         status,
         allMarkets,
         filteredMarkets,
+        watchlistSymbols,
         searchQuery,
         filter,
         timeframe,

@@ -3,16 +3,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pulsetrade/core/theme/app_colors.dart';
 import 'package:pulsetrade/core/theme/app_typography.dart';
-import 'package:pulsetrade/core/utils/formatters.dart';
-import 'package:pulsetrade/core/widgets/terminal_widgets.dart';
 import 'package:pulsetrade/features/markets/domain/entities/market_pair.dart';
 import 'package:pulsetrade/features/markets/presentation/bloc/markets_bloc.dart';
 import 'package:pulsetrade/features/markets/presentation/bloc/markets_state.dart';
-import 'package:pulsetrade/features/watchlist/domain/entities/price_alert.dart';
 import 'package:pulsetrade/features/watchlist/presentation/bloc/watchlist_bloc.dart';
 import 'package:pulsetrade/features/watchlist/presentation/bloc/watchlist_event.dart';
 import 'package:pulsetrade/features/watchlist/presentation/bloc/watchlist_state.dart';
+import 'package:pulsetrade/features/watchlist/presentation/widgets/price_alert_tile.dart';
 import 'package:pulsetrade/features/watchlist/presentation/widgets/quick_alert_sheet.dart';
+import 'package:pulsetrade/features/watchlist/presentation/widgets/watchlist_empty_state.dart';
+import 'package:pulsetrade/features/watchlist/presentation/widgets/watchlist_pair_tile.dart';
 
 class WatchlistPage extends StatelessWidget {
   const WatchlistPage({super.key});
@@ -75,7 +75,10 @@ class WatchlistPage extends StatelessWidget {
                                     vertical: 8,
                                   ),
                                 ),
-                                icon: const Icon(Icons.add_alert_rounded, size: 16),
+                                icon: const Icon(
+                                  Icons.add_alert_rounded,
+                                  size: 16,
+                                ),
                                 label: const Text(
                                   'New Alert',
                                   style: TextStyle(fontWeight: FontWeight.w600),
@@ -88,9 +91,19 @@ class WatchlistPage extends StatelessWidget {
                     SliverToBoxAdapter(
                       child: Padding(
                         padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-                        child: Text(
-                          'SAVED PAIRS (${watchlistState.savedPairSymbols.length})',
-                          style: AppTypography.textTheme.labelSmall,
+                        child: Row(
+                          children: [
+                            Text(
+                              'FAVORITED PAIRS (${savedPairs.length})',
+                              style: AppTypography.textTheme.labelSmall,
+                            ),
+                            const Spacer(),
+                            if (savedPairs.isNotEmpty)
+                              Text(
+                                'Swipe left to remove',
+                                style: AppTypography.textTheme.bodySmall,
+                              ),
+                          ],
                         ),
                       ),
                     ),
@@ -98,11 +111,13 @@ class WatchlistPage extends StatelessWidget {
                       SliverToBoxAdapter(
                         child: Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 16),
-                          child: TerminalCard(
-                            child: Text(
-                              'No saved pairs yet. Star any pair on the Trade screen to pin it here.',
-                              style: AppTypography.textTheme.bodyMedium,
-                            ),
+                          child: WatchlistEmptyState(
+                            icon: Icons.star_outline_rounded,
+                            title: 'No favorited pairs',
+                            message:
+                                'Star pairs in Markets or Trade to pin them here.',
+                            actionLabel: 'Browse',
+                            onAction: () => context.go('/markets'),
                           ),
                         ),
                       )
@@ -114,7 +129,23 @@ class WatchlistPage extends StatelessWidget {
                           separatorBuilder: (_, _) => const SizedBox(height: 8),
                           itemBuilder: (context, index) {
                             final pair = savedPairs[index];
-                            return _SavedPairCard(pair: pair);
+                            return WatchlistPairTile(
+                              pair: pair,
+                              onTap: () =>
+                                  context.go('/trade?pair=${pair.symbol}'),
+                              onRemove: () {
+                                context.read<WatchlistBloc>().add(
+                                      WatchlistPairToggled(pair.symbol),
+                                    );
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      'Removed ${pair.displayPair} from Watchlist',
+                                    ),
+                                  ),
+                                );
+                              },
+                            );
                           },
                         ),
                       ),
@@ -131,11 +162,22 @@ class WatchlistPage extends StatelessWidget {
                       SliverToBoxAdapter(
                         child: Padding(
                           padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
-                          child: TerminalCard(
-                            child: Text(
-                              'No active price alerts. Tap New Alert or use the bell icon on Trade.',
-                              style: AppTypography.textTheme.bodyMedium,
-                            ),
+                          child: WatchlistEmptyState(
+                            icon: Icons.notifications_none_rounded,
+                            title: 'No price alerts configured',
+                            message:
+                                'Set Above or Below triggers on any trading pair.',
+                            actionLabel: marketsState.allMarkets.isEmpty
+                                ? null
+                                : 'Add Alert',
+                            onAction: marketsState.allMarkets.isEmpty
+                                ? null
+                                : () => showQuickAlertSheet(
+                                      context,
+                                      pair: savedPairs.isNotEmpty
+                                          ? savedPairs.first
+                                          : marketsState.allMarkets.first,
+                                    ),
                           ),
                         ),
                       )
@@ -148,9 +190,15 @@ class WatchlistPage extends StatelessWidget {
                           itemBuilder: (context, index) {
                             final alert = watchlistState.alerts[index];
                             final livePair = marketsBySymbol[alert.pairSymbol];
-                            return _AlertCard(
+                            return PriceAlertTile(
                               alert: alert,
                               livePair: livePair,
+                              onToggle: () => context
+                                  .read<WatchlistBloc>()
+                                  .add(WatchlistAlertToggled(alert.id)),
+                              onDelete: () => context
+                                  .read<WatchlistBloc>()
+                                  .add(WatchlistAlertDeleted(alert.id)),
                             );
                           },
                         ),
@@ -161,149 +209,6 @@ class WatchlistPage extends StatelessWidget {
             );
           },
         ),
-      ),
-    );
-  }
-}
-
-class _SavedPairCard extends StatelessWidget {
-  const _SavedPairCard({required this.pair});
-
-  final MarketPair pair;
-
-  @override
-  Widget build(BuildContext context) {
-    return TerminalCard(
-      onTap: () => context.go('/trade?pair=${pair.symbol}'),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-      child: Row(
-        children: [
-          IconButton(
-            visualDensity: VisualDensity.compact,
-            padding: EdgeInsets.zero,
-            constraints: const BoxConstraints(),
-            onPressed: () => context
-                .read<WatchlistBloc>()
-                .add(WatchlistPairToggled(pair.symbol)),
-            icon: const Icon(
-              Icons.star_rounded,
-              color: AppColors.warning,
-              size: 20,
-            ),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  pair.displayPair,
-                  style: AppTypography.textTheme.titleMedium,
-                ),
-                Text(
-                  pair.name,
-                  style: AppTypography.textTheme.bodySmall,
-                ),
-              ],
-            ),
-          ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Text(
-                Formatters.currency(pair.price),
-                style: AppTypography.monoPriceMedium(),
-              ),
-              const SizedBox(height: 4),
-              PriceChangeBadge(
-                changePercent: pair.change24hPercent,
-                compact: true,
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _AlertCard extends StatelessWidget {
-  const _AlertCard({
-    required this.alert,
-    required this.livePair,
-  });
-
-  final PriceAlert alert;
-  final MarketPair? livePair;
-
-  @override
-  Widget build(BuildContext context) {
-    final isAbove = alert.condition == AlertCondition.above;
-    final badgeColor = isAbove ? AppColors.bullish : AppColors.bearish;
-    final currentPrice = livePair?.price;
-    final distancePct = (currentPrice != null && currentPrice > 0)
-        ? ((alert.targetPrice - currentPrice) / currentPrice) * 100
-        : null;
-
-    return TerminalCard(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      child: Row(
-        children: [
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            decoration: BoxDecoration(
-              color: badgeColor.withValues(alpha: 0.14),
-              borderRadius: BorderRadius.circular(6),
-              border: Border.all(color: badgeColor.withValues(alpha: 0.4)),
-            ),
-            child: Text(
-              alert.condition.label.toUpperCase(),
-              style: AppTypography.monoCaption(color: badgeColor)
-                  .copyWith(fontWeight: FontWeight.w700),
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  '${alert.pairSymbol.replaceAll('-', '/')} · ${Formatters.currency(alert.targetPrice)}',
-                  style: AppTypography.monoPriceMedium(
-                    color: alert.isActive
-                        ? AppColors.textPrimary
-                        : AppColors.textMuted,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  distancePct == null
-                      ? 'Alert rule'
-                      : 'Spot ${Formatters.currency(currentPrice!)} (${Formatters.percentage(distancePct)})',
-                  style: AppTypography.monoCaption(),
-                ),
-              ],
-            ),
-          ),
-          Switch.adaptive(
-            value: alert.isActive,
-            activeTrackColor: AppColors.accent,
-            onChanged: (_) => context
-                .read<WatchlistBloc>()
-                .add(WatchlistAlertToggled(alert.id)),
-          ),
-          IconButton(
-            tooltip: 'Delete Alert',
-            onPressed: () => context
-                .read<WatchlistBloc>()
-                .add(WatchlistAlertDeleted(alert.id)),
-            icon: const Icon(
-              Icons.delete_outline_rounded,
-              color: AppColors.textMuted,
-              size: 20,
-            ),
-          ),
-        ],
       ),
     );
   }

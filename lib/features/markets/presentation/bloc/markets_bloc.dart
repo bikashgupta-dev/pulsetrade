@@ -15,6 +15,7 @@ class MarketsBloc extends Bloc<MarketsEvent, MarketsState> {
     on<MarketsSearchChanged>(_onSearchChanged, transformer: restartable());
     on<MarketsFilterChanged>(_onFilterChanged);
     on<MarketsTimeframeChanged>(_onTimeframeChanged);
+    on<MarketsWatchlistSynced>(_onWatchlistSynced);
   }
 
   final WatchMarketsUseCase _watchMarkets;
@@ -39,6 +40,7 @@ class MarketsBloc extends Bloc<MarketsEvent, MarketsState> {
             markets: markets,
             query: state.searchQuery,
             filter: state.filter,
+            watchlistSymbols: state.watchlistSymbols,
           ),
           clearError: true,
         ),
@@ -62,6 +64,7 @@ class MarketsBloc extends Bloc<MarketsEvent, MarketsState> {
           markets: state.allMarkets,
           query: nextQuery,
           filter: state.filter,
+          watchlistSymbols: state.watchlistSymbols,
         ),
       ),
     );
@@ -78,6 +81,7 @@ class MarketsBloc extends Bloc<MarketsEvent, MarketsState> {
           markets: state.allMarkets,
           query: state.searchQuery,
           filter: event.filter,
+          watchlistSymbols: state.watchlistSymbols,
         ),
       ),
     );
@@ -90,24 +94,59 @@ class MarketsBloc extends Bloc<MarketsEvent, MarketsState> {
     emit(state.copyWith(timeframe: event.timeframe));
   }
 
+  void _onWatchlistSynced(
+    MarketsWatchlistSynced event,
+    Emitter<MarketsState> emit,
+  ) {
+    emit(
+      state.copyWith(
+        watchlistSymbols: event.savedSymbols,
+        filteredMarkets: _applyFilters(
+          markets: state.allMarkets,
+          query: state.searchQuery,
+          filter: state.filter,
+          watchlistSymbols: event.savedSymbols,
+        ),
+      ),
+    );
+  }
+
   List<MarketPair> _applyFilters({
     required List<MarketPair> markets,
     required String query,
     required MarketFilter filter,
+    required Set<String> watchlistSymbols,
   }) {
-    final normalized = query.toLowerCase();
-    return markets.where((pair) {
-      final matchesFilter = switch (filter) {
-        MarketFilter.all => true,
-        MarketFilter.gainers => pair.change24hPercent >= 0,
-        MarketFilter.losers => pair.change24hPercent < 0,
-      };
-      if (!matchesFilter) return false;
-      if (normalized.isEmpty) return true;
+    final normalizedQuery = _normalizeSymbol(query);
 
-      return pair.symbol.toLowerCase().contains(normalized) ||
-          pair.displayPair.toLowerCase().contains(normalized) ||
-          pair.name.toLowerCase().contains(normalized);
-    }).toList(growable: false);
+    final matches = markets.where((pair) {
+      if (filter == MarketFilter.watchlist &&
+          !watchlistSymbols.contains(pair.symbol)) {
+        return false;
+      }
+
+      if (normalizedQuery.isEmpty) return true;
+
+      return _normalizeSymbol(pair.symbol).contains(normalizedQuery) ||
+          _normalizeSymbol(pair.compactSymbol).contains(normalizedQuery) ||
+          pair.name.toLowerCase().contains(query.toLowerCase());
+    }).toList();
+
+    if (filter == MarketFilter.topMovers) {
+      matches.sort(
+        (a, b) =>
+            b.change24hPercent.abs().compareTo(a.change24hPercent.abs()),
+      );
+    }
+
+    return List<MarketPair>.unmodifiable(matches);
+  }
+
+  String _normalizeSymbol(String input) {
+    return input
+        .toLowerCase()
+        .replaceAll('-', '')
+        .replaceAll('/', '')
+        .replaceAll(' ', '');
   }
 }
