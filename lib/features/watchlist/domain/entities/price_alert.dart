@@ -25,6 +25,7 @@ class PriceAlert extends Equatable {
     required this.condition,
     required this.isActive,
     required this.createdAt,
+    this.isTriggered = false,
   });
 
   final String id;
@@ -33,11 +34,13 @@ class PriceAlert extends Equatable {
   final AlertCondition condition;
   final bool isActive;
   final DateTime createdAt;
+  final bool isTriggered;
 
   PriceAlert copyWith({
     double? targetPrice,
     AlertCondition? condition,
     bool? isActive,
+    bool? isTriggered,
   }) {
     return PriceAlert(
       id: id,
@@ -46,6 +49,7 @@ class PriceAlert extends Equatable {
       condition: condition ?? this.condition,
       isActive: isActive ?? this.isActive,
       createdAt: createdAt,
+      isTriggered: isTriggered ?? this.isTriggered,
     );
   }
 
@@ -56,6 +60,7 @@ class PriceAlert extends Equatable {
       'targetPrice': targetPrice,
       'condition': condition.name,
       'isActive': isActive,
+      'isTriggered': isTriggered,
       'createdAt': createdAt.toIso8601String(),
     };
   }
@@ -67,6 +72,7 @@ class PriceAlert extends Equatable {
       targetPrice: (json['targetPrice'] as num).toDouble(),
       condition: AlertCondition.fromName(json['condition'] as String),
       isActive: json['isActive'] as bool? ?? true,
+      isTriggered: json['isTriggered'] as bool? ?? false,
       createdAt: DateTime.parse(json['createdAt'] as String),
     );
   }
@@ -78,6 +84,7 @@ class PriceAlert extends Equatable {
         targetPrice,
         condition,
         isActive,
+        isTriggered,
         createdAt,
       ];
 }

@@ -1,5 +1,6 @@
 import 'dart:async';
-import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
 
 import 'package:pulsetrade/core/error/app_failure.dart';
 import 'package:pulsetrade/core/network/binance_api_client.dart';
@@ -30,16 +31,52 @@ class BinanceMarketDataSource implements MarketsDataSource {
   Future<Result<List<MarketPair>>> fetchMarkets() async {
     final result = await _apiClient.get<List<MarketPair>>(
       '/ticker/24hr',
-      queryParameters: {
-        'symbols': jsonEncode(_symbols),
-      },
       decoder: _decodeTickerList,
     );
 
+    if (result.isFailure) {
+      debugPrint(
+        '[Markets] Binance /ticker/24hr failed: ${result.failureOrNull?.message}. Falling back to CoinGecko.',
+      );
+      return _fetchCoinGeckoMarkets();
+    }
+
     return result.map((pairs) {
+      _tickerCache.clear();
       for (final pair in pairs) {
         _tickerCache[pair.symbol] = pair;
       }
+      debugPrint('[Markets] Binance /ticker/24hr succeeded: ${pairs.length} pairs');
+      return _orderedMarkets();
+    });
+  }
+
+  Future<Result<List<MarketPair>>> _fetchCoinGeckoMarkets() async {
+    final result = await _apiClient.get<List<MarketPair>>(
+      'https://api.coingecko.com/api/v3/coins/markets',
+      queryParameters: const {
+        'vs_currency': 'usd',
+        'order': 'market_cap_desc',
+        'per_page': 100,
+        'page': 1,
+        'sparkline': true,
+      },
+      decoder: _decodeCoinGeckoList,
+    );
+
+    if (result.isFailure) {
+      debugPrint(
+        '[Markets] CoinGecko fallback failed: ${result.failureOrNull?.message}',
+      );
+      return result;
+    }
+
+    return result.map((pairs) {
+      _tickerCache.clear();
+      for (final pair in pairs) {
+        _tickerCache[pair.symbol] = pair;
+      }
+      debugPrint('[Markets] CoinGecko fallback succeeded: ${pairs.length} pairs');
       return _orderedMarkets();
     });
   }
@@ -49,13 +86,20 @@ class BinanceMarketDataSource implements MarketsDataSource {
     final initial = await fetchMarkets();
     yield initial;
 
-    final streams = _symbols
-        .map((sym) => '${sym.toLowerCase()}@ticker')
-        .toList(growable: false);
-
-    await for (final msg in _wsClient.subscribe(streams)) {
-      final updated = _applyTickerUpdate(msg.data);
-      if (updated != null) {
+    await for (final msg in _wsClient.subscribe(const ['!miniTicker@arr'])) {
+      final rawList = msg.data['data'] ?? msg.data;
+      var changed = false;
+      if (rawList is List) {
+        for (final item in rawList) {
+          if (item is Map<String, dynamic> &&
+              _applyMiniTickerUpdate(item) != null) {
+            changed = true;
+          }
+        }
+      } else if (_applyTickerUpdate(msg.data) != null) {
+        changed = true;
+      }
+      if (changed) {
         yield Success<List<MarketPair>>(_orderedMarkets());
       }
     }
@@ -155,6 +199,13 @@ class BinanceMarketDataSource implements MarketsDataSource {
     }
   }
 
+  static bool _isLeveragedToken(String exchangeSymbol) {
+    return exchangeSymbol.endsWith('UPUSDT') ||
+        exchangeSymbol.endsWith('DOWNUSDT') ||
+        exchangeSymbol.endsWith('BULLUSDT') ||
+        exchangeSymbol.endsWith('BEARUSDT');
+  }
+
   List<MarketPair> _decodeTickerList(dynamic raw) {
     if (raw is! List) {
       throw const FormatException('Expected JSON array from /ticker/24hr');
@@ -164,11 +215,17 @@ class BinanceMarketDataSource implements MarketsDataSource {
     for (final entry in raw) {
       if (entry is! Map<String, dynamic>) continue;
       final exchangeSymbol = entry['symbol']?.toString() ?? '';
-      if (exchangeSymbol.isEmpty) continue;
+      if (!exchangeSymbol.endsWith('USDT') ||
+          _isLeveragedToken(exchangeSymbol)) {
+        continue;
+      }
+
+      final lastPrice = JsonParsers.parseDouble(entry['lastPrice']);
+      final quoteVol = JsonParsers.parseDouble(entry['quoteVolume']);
+      if (lastPrice <= 0 || quoteVol <= 0) continue;
 
       final meta = BinanceSymbolMapper.splitSymbol(exchangeSymbol);
       final canonical = '${meta.base}-${meta.quote}';
-      final lastPrice = JsonParsers.parseDouble(entry['lastPrice']);
       final changePct = JsonParsers.parseDouble(entry['priceChangePercent']);
       final high = JsonParsers.parseDouble(
         entry['highPrice'],
@@ -178,7 +235,6 @@ class BinanceMarketDataSource implements MarketsDataSource {
         entry['lowPrice'],
         fallback: lastPrice,
       );
-      final quoteVol = JsonParsers.parseDouble(entry['quoteVolume']);
 
       final existing = _tickerCache[canonical];
       final sparkline = _nextSparkline(existing?.sparkline, lastPrice);
@@ -198,7 +254,93 @@ class BinanceMarketDataSource implements MarketsDataSource {
         ),
       );
     }
+
+    pairs.sort((a, b) => b.volume24hUsd.compareTo(a.volume24hUsd));
+    return pairs.length > 100 ? pairs.sublist(0, 100) : pairs;
+  }
+
+  List<MarketPair> _decodeCoinGeckoList(dynamic raw) {
+    if (raw is! List) {
+      throw const FormatException('Expected JSON array from CoinGecko');
+    }
+
+    final pairs = <MarketPair>[];
+    for (final entry in raw) {
+      if (entry is! Map<String, dynamic>) continue;
+      final base = (entry['symbol']?.toString() ?? '').toUpperCase();
+      if (base.isEmpty || base == 'USDT') continue;
+
+      final price = JsonParsers.parseDouble(entry['current_price']);
+      if (price <= 0) continue;
+
+      final changePct =
+          JsonParsers.parseDouble(entry['price_change_percentage_24h']);
+      final high = JsonParsers.parseDouble(entry['high_24h'], fallback: price);
+      final low = JsonParsers.parseDouble(entry['low_24h'], fallback: price);
+      final volume = JsonParsers.parseDouble(entry['total_volume']);
+
+      final sparklineRaw = (entry['sparkline_in_7d'] as Map?)?['price'];
+      final sparkline = <double>[];
+      if (sparklineRaw is List) {
+        for (final p in sparklineRaw) {
+          final v = JsonParsers.tryParseDouble(p);
+          if (v != null) sparkline.add(v);
+        }
+      }
+      if (sparkline.isEmpty) sparkline.add(price);
+
+      pairs.add(
+        MarketPair(
+          symbol: '$base-USDT',
+          baseAsset: base,
+          quoteAsset: 'USDT',
+          name: entry['name']?.toString() ?? base,
+          price: price,
+          change24hPercent: changePct,
+          high24h: high,
+          low24h: low,
+          volume24hUsd: volume,
+          sparkline: sparkline,
+        ),
+      );
+    }
     return pairs;
+  }
+
+  MarketPair? _applyMiniTickerUpdate(Map<String, dynamic> data) {
+    final exchangeSymbol = data['s']?.toString();
+    if (exchangeSymbol == null || !exchangeSymbol.endsWith('USDT')) {
+      return null;
+    }
+
+    final meta = BinanceSymbolMapper.splitSymbol(exchangeSymbol);
+    final canonical = '${meta.base}-${meta.quote}';
+    final existing = _tickerCache[canonical];
+    if (existing == null) return null;
+
+    final lastPrice = JsonParsers.tryParseDouble(data['c']);
+    if (lastPrice == null) return null;
+
+    final openPrice = JsonParsers.tryParseDouble(data['o']);
+    final changePct = (openPrice != null && openPrice > 0)
+        ? ((lastPrice - openPrice) / openPrice) * 100
+        : existing.change24hPercent;
+
+    final high = JsonParsers.parseDouble(data['h'], fallback: existing.high24h);
+    final low = JsonParsers.parseDouble(data['l'], fallback: existing.low24h);
+    final quoteVol =
+        JsonParsers.parseDouble(data['q'], fallback: existing.volume24hUsd);
+
+    final updated = existing.copyWith(
+      price: lastPrice,
+      change24hPercent: changePct,
+      high24h: high,
+      low24h: low,
+      volume24hUsd: quoteVol,
+      sparkline: _nextSparkline(existing.sparkline, lastPrice),
+    );
+    _tickerCache[canonical] = updated;
+    return updated;
   }
 
   MarketPair? _applyTickerUpdate(Map<String, dynamic> data) {

@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:pulsetrade/features/markets/domain/entities/market_pair.dart';
 import 'package:pulsetrade/features/watchlist/domain/entities/price_alert.dart';
 
 sealed class WatchlistEvent extends Equatable {
@@ -52,4 +53,13 @@ final class WatchlistAlertDeleted extends WatchlistEvent {
 
   @override
   List<Object?> get props => [id];
+}
+
+final class WatchlistPricesUpdated extends WatchlistEvent {
+  const WatchlistPricesUpdated(this.markets);
+
+  final List<MarketPair> markets;
+
+  @override
+  List<Object?> get props => [markets];
 }

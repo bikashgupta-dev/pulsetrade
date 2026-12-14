@@ -3,9 +3,19 @@ import 'package:pulsetrade/features/markets/domain/entities/market_pair.dart';
 
 enum MarketsStatus { initial, loading, loaded, error }
 
+enum MarketConnectionStatus {
+  live('Live'),
+  reconnecting('Reconnecting'),
+  offline('Offline');
+
+  const MarketConnectionStatus(this.label);
+  final String label;
+}
+
 class MarketsState extends Equatable {
   const MarketsState({
     this.status = MarketsStatus.initial,
+    this.connectionStatus = MarketConnectionStatus.offline,
     this.allMarkets = const [],
     this.filteredMarkets = const [],
     this.watchlistSymbols = const {},
@@ -16,6 +26,7 @@ class MarketsState extends Equatable {
   });
 
   final MarketsStatus status;
+  final MarketConnectionStatus connectionStatus;
   final List<MarketPair> allMarkets;
   final List<MarketPair> filteredMarkets;
   final Set<String> watchlistSymbols;
@@ -26,6 +37,7 @@ class MarketsState extends Equatable {
 
   MarketsState copyWith({
     MarketsStatus? status,
+    MarketConnectionStatus? connectionStatus,
     List<MarketPair>? allMarkets,
     List<MarketPair>? filteredMarkets,
     Set<String>? watchlistSymbols,
@@ -37,6 +49,7 @@ class MarketsState extends Equatable {
   }) {
     return MarketsState(
       status: status ?? this.status,
+      connectionStatus: connectionStatus ?? this.connectionStatus,
       allMarkets: allMarkets ?? this.allMarkets,
       filteredMarkets: filteredMarkets ?? this.filteredMarkets,
       watchlistSymbols: watchlistSymbols ?? this.watchlistSymbols,
@@ -50,6 +63,7 @@ class MarketsState extends Equatable {
   @override
   List<Object?> get props => [
         status,
+        connectionStatus,
         allMarkets,
         filteredMarkets,
         watchlistSymbols,

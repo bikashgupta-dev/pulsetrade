@@ -138,6 +138,9 @@ abstract final class ServiceLocator {
       ..registerFactory<MarketsBloc>(
         () => MarketsBloc(
           watchMarkets: sl<WatchMarketsUseCase>(),
+          connectionStateStream: sl.isRegistered<BinanceWsClient>()
+              ? sl<BinanceWsClient>().connectionState
+              : null,
         ),
       )
       ..registerFactory<OrderBookBloc>(

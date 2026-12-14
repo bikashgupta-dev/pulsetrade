@@ -28,10 +28,11 @@ class PriceAlertTile extends StatelessWidget {
     final conditionColor = isAbove ? AppColors.bullish : AppColors.bearish;
     final currentPrice = livePair?.price;
 
-    final isTriggered = alert.isActive &&
-        currentPrice != null &&
-        ((isAbove && currentPrice >= alert.targetPrice) ||
-            (!isAbove && currentPrice <= alert.targetPrice));
+    final isTriggered = alert.isTriggered ||
+        (alert.isActive &&
+            currentPrice != null &&
+            ((isAbove && currentPrice >= alert.targetPrice) ||
+                (!isAbove && currentPrice <= alert.targetPrice)));
 
     final statusLabel = !alert.isActive
         ? 'PAUSED'

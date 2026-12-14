@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:pulsetrade/core/network/binance_ws_client.dart';
 import 'package:pulsetrade/features/markets/domain/entities/market_pair.dart';
 
 sealed class MarketsEvent extends Equatable {
@@ -46,4 +47,13 @@ final class MarketsWatchlistSynced extends MarketsEvent {
 
   @override
   List<Object?> get props => [savedSymbols];
+}
+
+final class MarketsConnectionChanged extends MarketsEvent {
+  const MarketsConnectionChanged(this.wsState);
+
+  final WsConnectionState wsState;
+
+  @override
+  List<Object?> get props => [wsState];
 }

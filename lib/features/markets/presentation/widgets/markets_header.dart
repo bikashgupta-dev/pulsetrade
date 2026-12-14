@@ -16,8 +16,9 @@ class MarketsHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final pillColor = isConnected ? AppColors.bullish : AppColors.bearish;
-    final pillBackground =
-        isConnected ? AppColors.bullishSoft : AppColors.bearishSoft;
+    final pillBackground = isConnected
+        ? AppColors.bullishSoft
+        : AppColors.bearishSoft;
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
@@ -39,37 +40,6 @@ class MarketsHeader extends StatelessWidget {
                   style: AppTypography.textTheme.bodySmall,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(width: 8),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-            decoration: BoxDecoration(
-              color: pillBackground,
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(
-                color: pillColor.withValues(alpha: 0.4),
-              ),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  width: 7,
-                  height: 7,
-                  decoration: BoxDecoration(
-                    color: pillColor,
-                    shape: BoxShape.circle,
-                  ),
-                ),
-                const SizedBox(width: 6),
-                Text(
-                  statusLabel,
-                  style: AppTypography.monoCaption(color: pillColor).copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
                 ),
               ],
             ),

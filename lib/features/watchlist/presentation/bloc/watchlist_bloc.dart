@@ -24,6 +24,7 @@ class WatchlistBloc extends Bloc<WatchlistEvent, WatchlistState> {
     on<WatchlistAlertCreated>(_onAlertCreated);
     on<WatchlistAlertToggled>(_onAlertToggled);
     on<WatchlistAlertDeleted>(_onAlertDeleted);
+    on<WatchlistPricesUpdated>(_onPricesUpdated);
   }
 
   final GetSavedPairsUseCase _getSavedPairs;
@@ -137,5 +138,42 @@ class WatchlistBloc extends Bloc<WatchlistEvent, WatchlistState> {
         state.copyWith(alerts: alerts, clearError: true),
       ),
     );
+  }
+
+  Future<void> _onPricesUpdated(
+    WatchlistPricesUpdated event,
+    Emitter<WatchlistState> emit,
+  ) async {
+    if (state.alerts.isEmpty || event.markets.isEmpty) return;
+
+    final priceBySymbol = <String, double>{
+      for (final m in event.markets) m.symbol: m.price,
+    };
+
+    var hasChanges = false;
+    final updatedAlerts = <PriceAlert>[];
+
+    for (final alert in state.alerts) {
+      if (alert.isActive && !alert.isTriggered) {
+        final currentPrice = priceBySymbol[alert.pairSymbol];
+        if (currentPrice != null) {
+          final triggered = alert.condition == AlertCondition.above
+              ? currentPrice >= alert.targetPrice
+              : currentPrice <= alert.targetPrice;
+          if (triggered) {
+            hasChanges = true;
+            final updated = alert.copyWith(isTriggered: true);
+            updatedAlerts.add(updated);
+            await _createAlert(updated);
+            continue;
+          }
+        }
+      }
+      updatedAlerts.add(alert);
+    }
+
+    if (hasChanges) {
+      emit(state.copyWith(alerts: updatedAlerts));
+    }
   }
 }

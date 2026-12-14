@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:pulsetrade/core/network/binance_ws_client.dart';
 import 'package:pulsetrade/core/result/result.dart';
 import 'package:pulsetrade/features/markets/domain/entities/market_pair.dart';
 import 'package:pulsetrade/features/markets/domain/usecases/markets_usecases.dart';
@@ -9,6 +12,7 @@ import 'package:pulsetrade/features/markets/presentation/bloc/markets_state.dart
 class MarketsBloc extends Bloc<MarketsEvent, MarketsState> {
   MarketsBloc({
     required WatchMarketsUseCase watchMarkets,
+    Stream<WsConnectionState>? connectionStateStream,
   })  : _watchMarkets = watchMarkets,
         super(const MarketsState()) {
     on<MarketsStarted>(_onStarted, transformer: restartable());
@@ -16,25 +20,63 @@ class MarketsBloc extends Bloc<MarketsEvent, MarketsState> {
     on<MarketsFilterChanged>(_onFilterChanged);
     on<MarketsTimeframeChanged>(_onTimeframeChanged);
     on<MarketsWatchlistSynced>(_onWatchlistSynced);
+    on<MarketsConnectionChanged>(_onConnectionChanged);
+
+    if (connectionStateStream != null) {
+      _connectionSub = connectionStateStream.listen((wsState) {
+        if (!isClosed) {
+          add(MarketsConnectionChanged(wsState));
+        }
+      });
+    }
   }
 
   final WatchMarketsUseCase _watchMarkets;
+  StreamSubscription<WsConnectionState>? _connectionSub;
+
+  @override
+  Future<void> close() async {
+    await _connectionSub?.cancel();
+    return super.close();
+  }
+
+  void _onConnectionChanged(
+    MarketsConnectionChanged event,
+    Emitter<MarketsState> emit,
+  ) {
+    final nextStatus = switch (event.wsState) {
+      WsConnectionState.connected => MarketConnectionStatus.live,
+      WsConnectionState.connecting ||
+      WsConnectionState.reconnecting =>
+        MarketConnectionStatus.reconnecting,
+      WsConnectionState.disconnected => MarketConnectionStatus.offline,
+    };
+    emit(state.copyWith(connectionStatus: nextStatus));
+  }
 
   Future<void> _onStarted(
     MarketsStarted event,
     Emitter<MarketsState> emit,
   ) async {
-    emit(state.copyWith(status: MarketsStatus.loading, clearError: true));
+    emit(
+      state.copyWith(
+        status: MarketsStatus.loading,
+        connectionStatus: MarketConnectionStatus.reconnecting,
+        clearError: true,
+      ),
+    );
 
     await emit.forEach<Result<List<MarketPair>>>(
       _watchMarkets(),
       onData: (result) => result.fold(
         onFailure: (failure) => state.copyWith(
           status: MarketsStatus.error,
+          connectionStatus: MarketConnectionStatus.offline,
           errorMessage: failure.message,
         ),
         onSuccess: (markets) => state.copyWith(
           status: MarketsStatus.loaded,
+          connectionStatus: MarketConnectionStatus.live,
           allMarkets: markets,
           filteredMarkets: _applyFilters(
             markets: markets,
@@ -47,6 +89,7 @@ class MarketsBloc extends Bloc<MarketsEvent, MarketsState> {
       ),
       onError: (error, _) => state.copyWith(
         status: MarketsStatus.error,
+        connectionStatus: MarketConnectionStatus.offline,
         errorMessage: error.toString(),
       ),
     );

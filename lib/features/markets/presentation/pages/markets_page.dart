@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:pulsetrade/core/di/service_locator.dart';
-import 'package:pulsetrade/core/network/binance_ws_client.dart';
 import 'package:pulsetrade/core/theme/app_colors.dart';
 import 'package:pulsetrade/core/theme/app_typography.dart';
 import 'package:pulsetrade/features/markets/domain/entities/market_pair.dart';
@@ -50,52 +48,42 @@ class _MarketsPageState extends State<MarketsPage> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<WatchlistBloc, WatchlistState>(
-      listenWhen: (prev, curr) =>
-          prev.savedPairSymbols != curr.savedPairSymbols,
-      listener: (context, state) {
-        context
-            .read<MarketsBloc>()
-            .add(MarketsWatchlistSynced(state.savedPairSymbols.toSet()));
-      },
+    return MultiBlocListener(
+      listeners: [
+        BlocListener<WatchlistBloc, WatchlistState>(
+          listenWhen: (prev, curr) =>
+              prev.savedPairSymbols != curr.savedPairSymbols,
+          listener: (context, state) {
+            context
+                .read<MarketsBloc>()
+                .add(MarketsWatchlistSynced(state.savedPairSymbols.toSet()));
+          },
+        ),
+        BlocListener<MarketsBloc, MarketsState>(
+          listenWhen: (prev, curr) => prev.allMarkets != curr.allMarkets,
+          listener: (context, state) {
+            if (state.allMarkets.isNotEmpty) {
+              context
+                  .read<WatchlistBloc>()
+                  .add(WatchlistPricesUpdated(state.allMarkets));
+            }
+          },
+        ),
+      ],
       child: Scaffold(
         body: SafeArea(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               BlocBuilder<MarketsBloc, MarketsState>(
-                buildWhen: (prev, curr) => prev.status != curr.status,
+                buildWhen: (prev, curr) =>
+                    prev.status != curr.status ||
+                    prev.connectionStatus != curr.connectionStatus,
                 builder: (context, state) {
-                  if (!ServiceLocator.sl.isRegistered<BinanceWsClient>()) {
-                    return MarketsHeader(
-                      statusLabel: state.status == MarketsStatus.error
-                          ? 'Stream Offline'
-                          : 'Simulated Stream',
-                      isConnected: state.status != MarketsStatus.error,
-                    );
-                  }
-                  final wsClient = ServiceLocator.sl<BinanceWsClient>();
-                  return StreamBuilder<WsConnectionState>(
-                    initialData: wsClient.currentConnectionState,
-                    stream: wsClient.connectionState,
-                    builder: (context, snapshot) {
-                      final wsState =
-                          snapshot.data ?? WsConnectionState.connecting;
-                      final label = switch (wsState) {
-                        WsConnectionState.connected => 'Live Binance',
-                        WsConnectionState.connecting => 'Connecting...',
-                        WsConnectionState.reconnecting => 'Reconnecting...',
-                        WsConnectionState.disconnected =>
-                          state.status == MarketsStatus.error
-                              ? 'Stream Offline'
-                              : 'Live Binance',
-                      };
-                      return MarketsHeader(
-                        statusLabel: label,
-                        isConnected: wsState == WsConnectionState.connected ||
-                            state.status == MarketsStatus.loaded,
-                      );
-                    },
+                  return MarketsHeader(
+                    statusLabel: state.connectionStatus.label,
+                    isConnected:
+                        state.connectionStatus == MarketConnectionStatus.live,
                   );
                 },
               ),
