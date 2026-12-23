@@ -2,6 +2,12 @@
 
 A production-ready cross-platform Flutter application implementing a real-time cryptocurrency market terminal powered by Clean Architecture, BLoC state management, live Binance Spot REST & WebSocket feeds, interactive charts, and local Hive persistence.
 
+## 📸 Screenshots
+
+| Markets | Trade & Order Book | Quick Price Alert | Watchlist |
+| :---: | :---: | :---: | :---: |
+| ![PulseTrade Markets](assets/screenshots/pulse-trade-markets.jpg) | ![PulseTrade Trade & Order Book](assets/screenshots/pulse-trade-order-book.jpg) | ![PulseTrade Quick Price Alert](assets/screenshots/pulse-trade-price-alert.jpg) | ![PulseTrade Watchlist](assets/screenshots/pulse-trade-watchlist.jpg) |
+
 ## 🚀 Features
 
 ### State Management
